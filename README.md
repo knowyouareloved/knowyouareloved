@@ -26,6 +26,9 @@ photos: [unsplash.com/@hiroyukisenn](https://unsplash.com/@hiroyukisenn)
 **finance lab @ IEU labs x caixabank asset management** · jan–jul 2025  
 analysed investment portfolios through an esg framework on a project sponsored by caixabank am, applying modern corporate finance theory in the context of an advisory house. for a financial-investor mapping project, i identified and analysed venture capital firms investing in high-growth tech, and dug into why saas businesses are so hard to value.
 
+**[tokyo comps](https://github.com/knowyouareloved/tokyo-comps)** · [live](https://hiroyukisen.com/tokyo-comps/)  
+trading comparables and a football-field valuation for 24 japanese listed companies, built straight from edinet, the fsa's filing system. a python pipeline pulls each company's annual report (有価証券報告書) every month on github actions, maps japanese gaap, ifrs and us gaap line items to one set of definitions, and records the exact xbrl element behind every number. the site lets you pick a target and its peers and shows where it trades on ev/sales, ev/ebitda, p/e and p/b, in english or japanese.
+
 **[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://hiroyukisen.com/spendscape/?demo)  
 a personal-finance dashboard that runs entirely in your browser. drop in a bank csv and it categorises every transaction, finds your subscriptions (and the ones that quietly got more expensive), flags unusual charges with a robust modified z-score so one big purchase can't hide itself, and writes plain-language insights. reads messy european and us exports in english or spanish. vanilla js, zero dependencies, 18 tests in ci, no backend: your data never leaves the tab.
 
