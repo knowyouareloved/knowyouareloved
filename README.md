@@ -15,7 +15,7 @@ i'm looking for an internship in **tokyo, june to december**: finance first, the
 linkedin: [linkedin.com/in/hiroyukisen](https://linkedin.com/in/hiroyukisen)  
 email: [senhiroyuki99@gmail.com](mailto:senhiroyuki99@gmail.com)  
 portfolio: [knowyouareloved.github.io](https://knowyouareloved.github.io)  
-photos: [unsplash.com/@hiroyukisen](https://unsplash.com/@hiroyukisen)
+photos: [unsplash.com/@hiroyukisenn](https://unsplash.com/@hiroyukisenn)
 
 <p align="center">
   <a href="assets/fuji.svg"><img src="assets/fuji.svg" alt="Mount Fuji at dusk with a red sun and a passing train, drawn in colour ASCII" width="620"></a>
@@ -78,4 +78,4 @@ running the club's treasury.
 english and japanese (fluent), mandarin and shanghainese (basic), spanish (learning)
 
 **hobbies**  
-snowboarding, photography ([unsplash](https://unsplash.com/@hiroyukisen)), cycling, and wrestling back at school.
+snowboarding, photography ([unsplash](https://unsplash.com/@hiroyukisenn)), cycling, and wrestling back at school.
