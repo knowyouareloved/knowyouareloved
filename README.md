@@ -1,0 +1,81 @@
+# finance brain, data hands
+
+**business administration + data & business analytics @ IE university · ex-finance lab @ IEU labs x caixabank am · born and raised in tokyo 🇯🇵**
+
+i'm hiroyuki sen (hiro), a dual-degree student at IE University in madrid (class of 2029).  
+i was born and raised in tokyo, i'm half chinese, and i did the ib diploma at st. mary's international school.
+
+i'm heading toward investment banking and m&a. i like the part where finance meets technology: valuing companies, mapping who invests in what, and building the tools behind the numbers myself, from parsing ugly bank exports to turning a spreadsheet into an answer someone can act on.  
+i care about getting the numbers right before opinions get attached to them.
+
+before uni i spent three years working part-time in tokyo, managing a ramen shop floor and teaching english, so i'm used to real responsibility and real customers.
+
+i'm looking for an internship in **tokyo, june to december**: finance first, then esg, then data. contact me!
+
+linkedin: [linkedin.com/in/hiroyukisen](https://linkedin.com/in/hiroyukisen)  
+email: [senhiroyuki99@gmail.com](mailto:senhiroyuki99@gmail.com)  
+portfolio: [knowyouareloved.github.io](https://knowyouareloved.github.io)  
+photos: [unsplash.com/@hiroyukisen](https://unsplash.com/@hiroyukisen)
+
+<p align="center">
+  <a href="assets/fuji.svg"><img src="assets/fuji.svg" alt="Mount Fuji at dusk with a red sun and a passing train, drawn in colour ASCII" width="620"></a>
+</p>
+
+## lately
+
+**finance lab @ IEU labs x caixabank asset management** · jan–jul 2025  
+analysed investment portfolios through an esg framework on a project sponsored by caixabank am, applying modern corporate finance theory in the context of an advisory house. for a financial-investor mapping project, i identified and analysed venture capital firms investing in high-growth tech, and dug into why saas businesses are so hard to value.
+
+**[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://knowyouareloved.github.io/spendscape/?demo)  
+a personal-finance dashboard that runs entirely in your browser. drop in a bank csv and it categorises every transaction, finds your subscriptions (and the ones that quietly got more expensive), flags unusual charges with a robust modified z-score so one big purchase can't hide itself, and writes plain-language insights. reads messy european and us exports in english or spanish. vanilla js, zero dependencies, 18 tests in ci, no backend: your data never leaves the tab.
+
+**[read receipts](https://github.com/knowyouareloved/read-receipts)**  
+turns a whatsapp chat export into an honest, data-backed relationship report. local-first parsing and stats in python, an excerpt selector that picks what a human analyst would read, an llm narrator that can only make claims backed by a computed stat or a real quote, and a self-contained html report with hand-made svg charts. bilingual in english and spanish, packaged as a claude skill.
+
+## best
+
+**photographer @ unsplash** · 2020–now  
+independent photographer for unsplash+ clients. **346 published photos, 11M+ all-time views**, featured in multiple editorial collections.
+
+## previously
+
+**marketing intern @ TBWA\HAKUHODO** · tokyo, summer 2023  
+social media marketing research and market data for clients including mcdonald's and p&g. also worked with the cfo to learn how budgets are managed at a large global creative agency.
+
+**associate manager @ kairikiya ramen (魁力屋)** · tokyo, 2021–2024  
+part-time tier-3 management role. certified to train new staff on the job, and ran kitchen operations, inventory and the till.
+
+**assistant english teacher @ guarantee language** · tokyo, 2021–2024  
+taught business and everyday english to students aged 2 to 80, and covered classes as a substitute.
+
+## at IE
+
+**football analytics nosql platform** · advanced data structures & storage  
+a multi-model nosql platform: mongodb for player profiles, neo4j for relationship mapping, redis for real-time caching. presented with a live demo.
+
+**zara smart returns** · business data & it  
+a digital transformation of zara's reverse logistics: as-is and to-be bpmn processes, an erd, ui mock-ups and an excel kpi dashboard.
+
+**data preparation for machine learning** · ai-machine learning foundations  
+compared missing-value imputation, scaling and encoding techniques on a building permits dataset of 198,900 records.
+
+**financial officer @ IE university asia club** · 2024–now  
+running the club's treasury.
+
+## awards
+
+- **kpass speech contest**: gold 2021, silver 2022, gold 2023
+- **asij model un**: honourable mention 2022
+- **st. mary's communication technology award** 2022
+
+## github
+
+`Python` `R` `JavaScript` `SQL` `MongoDB` `Neo4j` `Redis` `Docker` `Linux` `Git` `Excel` `Lightroom` `Photoshop` `Illustrator`
+
+![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=knowyouareloved&layout=compact)
+
+**languages**  
+english and japanese (fluent), mandarin and shanghainese (basic), spanish (learning)
+
+**hobbies**  
+snowboarding, photography ([unsplash](https://unsplash.com/@hiroyukisen)), cycling, and wrestling back at school.
