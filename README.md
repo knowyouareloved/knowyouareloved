@@ -14,7 +14,7 @@ i'm looking for an internship in **tokyo, june to december**: finance first, the
 
 linkedin: [linkedin.com/in/hiroyukisen](https://linkedin.com/in/hiroyukisen)  
 email: [senhiroyuki99@gmail.com](mailto:senhiroyuki99@gmail.com)  
-portfolio: [knowyouareloved.github.io](https://knowyouareloved.github.io)  
+portfolio: [hiroyukisen.com](https://hiroyukisen.com)  
 photos: [unsplash.com/@hiroyukisenn](https://unsplash.com/@hiroyukisenn)
 
 <p align="center">
@@ -26,7 +26,7 @@ photos: [unsplash.com/@hiroyukisenn](https://unsplash.com/@hiroyukisenn)
 **finance lab @ IEU labs x caixabank asset management** · jan–jul 2025  
 analysed investment portfolios through an esg framework on a project sponsored by caixabank am, applying modern corporate finance theory in the context of an advisory house. for a financial-investor mapping project, i identified and analysed venture capital firms investing in high-growth tech, and dug into why saas businesses are so hard to value.
 
-**[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://knowyouareloved.github.io/spendscape/?demo)  
+**[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://hiroyukisen.com/spendscape/?demo)  
 a personal-finance dashboard that runs entirely in your browser. drop in a bank csv and it categorises every transaction, finds your subscriptions (and the ones that quietly got more expensive), flags unusual charges with a robust modified z-score so one big purchase can't hide itself, and writes plain-language insights. reads messy european and us exports in english or spanish. vanilla js, zero dependencies, 18 tests in ci, no backend: your data never leaves the tab.
 
 **[read receipts](https://github.com/knowyouareloved/read-receipts)**  
