@@ -18,7 +18,7 @@ portfolio: [knowyouareloved.github.io](https://knowyouareloved.github.io)
 photos: [unsplash.com/@hiroyukisenn](https://unsplash.com/@hiroyukisenn)
 
 <p align="center">
-  <a href="assets/fuji.svg"><img src="assets/fuji.svg" alt="Mount Fuji at dusk with a red sun and a passing train, drawn in colour ASCII" width="620"></a>
+  <a href="assets/fuji.svg"><img src="assets/fuji.svg" alt="Mount Fuji turning slowly in 3D at dusk, with a red sun and a passing train, drawn in colour ASCII" width="620"></a>
 </p>
 
 ## lately
