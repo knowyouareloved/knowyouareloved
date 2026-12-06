@@ -5,12 +5,12 @@
 i'm hiroyuki sen (hiro), a dual-degree student at IE University in madrid (class of 2029).  
 i was born and raised in tokyo, i'm half chinese, and i did the ib diploma at st. mary's international school.
 
-i'm heading toward investment banking and m&a. i like the part where finance meets technology: valuing companies, mapping who invests in what, and building the tools behind the numbers myself, from parsing ugly bank exports to turning a spreadsheet into an answer someone can act on.  
+i love nature, and i want to build a bridge between business and the environment: renewables, sustainable finance, and the data that decides where money goes. i like the part where finance meets technology: valuing companies, mapping who invests in what, and building the tools behind the numbers myself, from parsing ugly bank exports to turning a spreadsheet into an answer someone can act on.  
 i care about getting the numbers right before opinions get attached to them.
 
 before uni i spent three years working part-time in tokyo, managing a ramen shop floor and teaching english, so i'm used to real responsibility and real customers.
 
-i'm looking for an internship in **tokyo, june to december**: finance first, then esg, then data. contact me!
+i'm looking for an internship in **tokyo, june to december**: renewables, sustainable finance and esg. contact me!
 
 linkedin: [linkedin.com/in/hiroyukisen](https://linkedin.com/in/hiroyukisen)  
 email: [senhiroyuki99@gmail.com](mailto:senhiroyuki99@gmail.com)  
