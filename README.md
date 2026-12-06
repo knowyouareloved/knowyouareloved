@@ -1,4 +1,4 @@
-# finance brain, data hands
+# math brain, data hands
 
 **business administration + data & business analytics @ IE university · ex-finance lab @ IEU labs x caixabank am · born and raised in tokyo 🇯🇵**
 
