@@ -10,7 +10,7 @@ i care about getting the numbers right before opinions get attached to them.
 
 before uni i spent three years working part-time in tokyo, managing a ramen shop floor and teaching english, so i'm used to real responsibility and real customers.
 
-i'm looking for an internship in **tokyo, june to december**: renewables, sustainable finance and esg. contact me!
+**know you are loved. know it, own it.**
 
 linkedin: [linkedin.com/in/hiroyukisen](https://linkedin.com/in/hiroyukisen)  
 email: [senhiroyuki99@gmail.com](mailto:senhiroyuki99@gmail.com)  
