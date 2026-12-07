@@ -1,11 +1,11 @@
 # math brain, data hands
 
-**business administration + data & business analytics @ IE university · ex-finance lab @ IEU labs x caixabank am · born and raised in tokyo 🇯🇵**
+**data science × environment · data & business analytics + business administration @ IE university · born and raised in tokyo 🇯🇵**
 
 i'm hiroyuki sen (hiro), a dual-degree student at IE University in madrid (class of 2029).  
 i was born and raised in tokyo, i'm half chinese, and i did the ib diploma at st. mary's international school.
 
-i love nature, and i want to build a bridge between business and the environment: renewables, sustainable finance, and the data that decides where money goes. i like the part where finance meets technology: valuing companies, mapping who invests in what, and building the tools behind the numbers myself, from parsing ugly bank exports to turning a spreadsheet into an answer someone can act on.  
+i love nature, and i want to work where data science meets the environment: energy, renewables, climate. i like building the whole pipeline myself, from pulling messy public data and parsing it, to the models and charts that turn it into an answer someone can act on.  
 i care about getting the numbers right before opinions get attached to them.
 
 before uni i spent three years working part-time in tokyo, managing a ramen shop floor and teaching english, so i'm used to real responsibility and real customers.
@@ -23,11 +23,11 @@ photos: [unsplash.com/@hiroyukisenn](https://unsplash.com/@hiroyukisenn)
 
 ## lately
 
-**finance lab @ IEU labs x caixabank asset management** · jan–jul 2025  
-analysed investment portfolios through an esg framework on a project sponsored by caixabank am, applying modern corporate finance theory in the context of an advisory house. for a financial-investor mapping project, i identified and analysed venture capital firms investing in high-growth tech, and dug into why saas businesses are so hard to value.
+**[kaze 風](https://github.com/knowyouareloved/kaze)** · building now, day 2 of 30  
+japan's shift to renewables, in data. a 30-day build in public: one python pipeline that pulls official sources side by side (company filings from edinet, jepx power prices, meti's register of certified solar and wind projects), one shippable step a day, with tests and ci from day one.
 
 **[tokyo comps](https://github.com/knowyouareloved/tokyo-comps)** · [live](https://hiroyukisen.com/tokyo-comps/)  
-trading comparables and a football-field valuation for 24 japanese listed companies, built straight from edinet, the fsa's filing system. a python pipeline pulls each company's annual report (有価証券報告書) every month on github actions, maps japanese gaap, ifrs and us gaap line items to one set of definitions, and records the exact xbrl element behind every number. the site lets you pick a target and its peers and shows where it trades on ev/sales, ev/ebitda, p/e and p/b, in english or japanese.
+a data pipeline over 24 japanese listed companies, built straight from edinet, the fsa's filing system. python pulls each company's annual report (有価証券報告書) every month on github actions, maps japanese gaap, ifrs and us gaap line items to one set of definitions, and records the exact xbrl element behind every number. the site lets you pick a target and its peers and shows where it trades on ev/sales, ev/ebitda, p/e and p/b, in english or japanese.
 
 **[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://hiroyukisen.com/spendscape/?demo)  
 a personal-finance dashboard that runs entirely in your browser. drop in a bank csv and it categorises every transaction, finds your subscriptions (and the ones that quietly got more expensive), flags unusual charges with a robust modified z-score so one big purchase can't hide itself, and writes plain-language insights. reads messy european and us exports in english or spanish. vanilla js, zero dependencies, 18 tests in ci, no backend: your data never leaves the tab.
@@ -41,6 +41,9 @@ turns a whatsapp chat export into an honest, data-backed relationship report. lo
 independent photographer for unsplash+ clients. **346 published photos, 11M+ all-time views**, featured in multiple editorial collections.
 
 ## previously
+
+**finance lab @ IEU labs x caixabank asset management** · madrid, jan–jul 2025  
+analysed investment portfolios through an esg framework on a project sponsored by caixabank am, and researched venture capital firms investing in high-growth tech.
 
 **marketing intern @ TBWA\HAKUHODO** · tokyo, summer 2023  
 social media marketing research and market data for clients including mcdonald's and p&g. also worked with the cfo to learn how budgets are managed at a large global creative agency.
