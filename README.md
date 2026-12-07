@@ -24,7 +24,7 @@ photos: [unsplash.com/@hiroyukisenn](https://unsplash.com/@hiroyukisenn)
 ## lately
 
 **[kaze 風](https://github.com/knowyouareloved/kaze)** · building now, day 2 of 30  
-japan's shift to renewables, in data. a 30-day build in public: one python pipeline that pulls official sources side by side (company filings from edinet, jepx power prices, meti's register of certified solar and wind projects), one shippable step a day, with tests and ci from day one.
+on sunny days japan switches solar farms off because the grid can't take the power (出力制御). a 30-day build in public that uses the grid operators' half-hourly data, weather and meti's project register to find out when it happens, why, and whether it can be predicted a day ahead. one shippable step a day, tests and ci from day one.
 
 **[tokyo comps](https://github.com/knowyouareloved/tokyo-comps)** · [live](https://hiroyukisen.com/tokyo-comps/)  
 a data pipeline over 24 japanese listed companies, built straight from edinet, the fsa's filing system. python pulls each company's annual report (有価証券報告書) every month on github actions, maps japanese gaap, ifrs and us gaap line items to one set of definitions, and records the exact xbrl element behind every number. the site lets you pick a target and its peers and shows where it trades on ev/sales, ev/ebitda, p/e and p/b, in english or japanese.
