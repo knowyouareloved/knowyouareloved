@@ -1,12 +1,12 @@
 # motivated & aspiring big data engineer (with ML focus)
 
-**data science × environment · data & business analytics + business administration @ IE university · born and raised in tokyo 🇯🇵**
+**big data engineering × machine learning · data & business analytics + business administration @ IE university · born and raised in tokyo 🇯🇵**
 
 i'm hiroyuki sen (hiro), a dual-degree student at IE University in madrid (class of 2029).  
 i was born and raised in tokyo, i'm half chinese, and i did the ib diploma at st. mary's international school.
 
-i love nature, and i want to work where data science meets the environment: energy, renewables, climate. i like building the whole pipeline myself, from pulling messy public data and parsing it, to the models and charts that turn it into an answer someone can act on.  
-i care about getting the numbers right before opinions get attached to them.
+i study data analytics, but the part i enjoy most is the engineering underneath it: getting messy data from many sources into one clean place, and building machine learning on top that still holds up when the data gets big. that's where i'm heading: big data engineering, with a focus on ml. not pure computer science, but the data person who can also build the system.  
+i like building the whole pipeline myself, from pulling and parsing messy public data to the models and charts that turn it into an answer someone can act on. i care about getting the numbers right before opinions get attached to them. right now i'm pointing all of this at energy and climate, because i love nature.
 
 before uni i spent three years working part-time in tokyo, managing a ramen shop floor and teaching english, so i'm used to real responsibility and real customers.
 
@@ -27,7 +27,7 @@ photos: [unsplash.com/@hiroyukisenn](https://unsplash.com/@hiroyukisenn)
 on sunny days japan switches solar farms off because the grid can't take the power (出力制御). a 60-day build in public toward a live nightly forecast of tomorrow's solar power and the chance it gets switched off: the grid operators' half-hourly data, archived weather forecasts and a pvlib physics model, lightgbm with probability ranges and calibrated probabilities, honest rolling backtests, and a github actions pipeline that scores itself every day. one shippable step a day, tests and ci from day one.
 
 **[tokyo comps](https://github.com/knowyouareloved/tokyo-comps)** · [live](https://hiroyukisen.com/tokyo-comps/)  
-a data pipeline over 24 japanese listed companies, built straight from edinet, the fsa's filing system. python pulls each company's annual report (有価証券報告書) every month on github actions, maps japanese gaap, ifrs and us gaap line items to one set of definitions, and records the exact xbrl element behind every number. the site lets you pick a target and its peers and shows where it trades on ev/sales, ev/ebitda, p/e and p/b, in english or japanese.
+a data pipeline over 24 japanese listed companies' annual reports, built straight from edinet, the fsa's filing system. python pulls each company's annual report (有価証券報告書) every month on github actions, maps japanese gaap, ifrs and us gaap line items to one set of definitions, and records the exact xbrl element behind every number. every month it rebuilds one clean, traceable dataset; a small bilingual site (english / japanese) reads it so you can compare companies side by side.
 
 **[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://hiroyukisen.com/spendscape/?demo)  
 a personal-finance dashboard that runs entirely in your browser. drop in a bank csv and it categorises every transaction, finds your subscriptions (and the ones that quietly got more expensive), flags unusual charges with a robust modified z-score so one big purchase can't hide itself, and writes plain-language insights. reads messy european and us exports in english or spanish. vanilla js, zero dependencies, 18 tests in ci, no backend: your data never leaves the tab.
