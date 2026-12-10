@@ -1,4 +1,4 @@
-# math brain, data hands
+# motivated & aspiring big data engineer (with ML focus)
 
 **data science × environment · data & business analytics + business administration @ IE university · born and raised in tokyo 🇯🇵**
 
