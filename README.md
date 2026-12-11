@@ -32,7 +32,7 @@ a data pipeline over 24 japanese listed companies' annual reports, built straigh
 **[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://hiroyukisen.com/spendscape/?demo)  
 a personal-finance dashboard that runs entirely in your browser. drop in a bank csv and it categorises every transaction, finds your subscriptions (and the ones that quietly got more expensive), flags unusual charges with a robust modified z-score so one big purchase can't hide itself, and writes plain-language insights. reads messy european and us exports in english or spanish. vanilla js, zero dependencies, 18 tests in ci, no backend: your data never leaves the tab.
 
-**[read receipts](https://github.com/knowyouareloved/read-receipts)**  
+**[chatty analyzer](https://github.com/knowyouareloved/chatty-analyzer)**  
 turns a whatsapp chat export into an honest, data-backed relationship report. local-first parsing and stats in python, an excerpt selector that picks what a human analyst would read, an llm narrator that can only make claims backed by a computed stat or a real quote, and a self-contained html report with hand-made svg charts. bilingual in english and spanish, packaged as a claude skill.
 
 ## best
