@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="190" viewBox="0 0 440 190" role="img" aria-label="github stats">
+<title>github stats</title>
+<style>
+text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif} .mono{font-family:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace}
+.fade{animation:fade .6s ease backwards}
+@keyframes fade{from{opacity:0}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<rect x="0.5" y="0.5" width="439" height="189" rx="10" fill="#1a1b26" stroke="#2f3549"/><text x="20" y="32" fill="#7aa2f7" font-size="16" font-weight="600">github stats</text><text x="420" y="32" text-anchor="end" fill="#565f89" font-size="13">統計</text><g class="fade" style="animation-delay:0.00s"><circle cx="26" cy="59" r="4" fill="#e0af68"/><text x="40" y="64" fill="#c0caf5" font-size="14">contributions, last 12 months</text><text x="420" y="64" text-anchor="end" fill="#c0caf5" font-size="14" font-weight="600">609</text></g><g class="fade" style="animation-delay:0.15s"><circle cx="26" cy="84" r="4" fill="#7dcfff"/><text x="40" y="89" fill="#c0caf5" font-size="14">commits, last 12 months</text><text x="420" y="89" text-anchor="end" fill="#c0caf5" font-size="14" font-weight="600">212</text></g><g class="fade" style="animation-delay:0.30s"><circle cx="26" cy="109" r="4" fill="#bb9af7"/><text x="40" y="114" fill="#c0caf5" font-size="14">pull requests merged</text><text x="420" y="114" text-anchor="end" fill="#c0caf5" font-size="14" font-weight="600">24</text></g><g class="fade" style="animation-delay:0.45s"><circle cx="26" cy="134" r="4" fill="#9ece6a"/><text x="40" y="139" fill="#c0caf5" font-size="14">public repos</text><text x="420" y="139" text-anchor="end" fill="#c0caf5" font-size="14" font-weight="600">7</text></g><g class="fade" style="animation-delay:0.60s"><circle cx="26" cy="159" r="4" fill="#f7768e"/><text x="40" y="164" fill="#c0caf5" font-size="14">kaze build, days shipped</text><text x="420" y="164" text-anchor="end" fill="#c0caf5" font-size="14" font-weight="600">12 / 60</text></g>
+</svg>

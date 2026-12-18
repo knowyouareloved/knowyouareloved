@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="162" viewBox="0 0 900 162" role="img" aria-label="kaze live: daily build progress and Japan solar curtailment">
+<title>kaze live: daily build progress and Japan solar curtailment</title>
+<style>
+text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif} .mono{font-family:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace}
+.fade{animation:fade .6s ease backwards}
+@keyframes fade{from{opacity:0}}
+.prog{transform-origin:20px 0;animation:grow 1.4s ease backwards}@keyframes grow{from{transform:scaleX(0)}}.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s 1.4s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<rect x="0.5" y="0.5" width="899" height="161" rx="10" fill="#1a1b26" stroke="#2f3549"/><text x="20" y="32" fill="#7aa2f7" font-size="16" font-weight="600">kaze 風 · live</text><text x="880" y="32" text-anchor="end" fill="#565f89" font-size="13">updated 2026-12-19 JST</text><text x="20" y="60" fill="#c0caf5" font-size="14"><tspan fill="#e0af68" font-weight="700">day 12 / 60</tspan><tspan fill="#7f88b3"> · 2026-12-17 · </tspan>the first web page: site/ on GitHub Pages</text><rect x="20" y="74" width="860" height="8" rx="4" fill="#2f3549"/><rect class="prog" x="20" y="74" width="172.0" height="8" rx="4" fill="#e0af68"/><circle class="pulse" cx="192.0" cy="78" r="6" fill="#e0af68" opacity=".5"/><text class="fade" style="animation-delay:0.30s" x="20" y="108" fill="#9ece6a" font-size="13">tests passing</text><text class="fade" style="animation-delay:0.50s" x="20" y="126" fill="#c0caf5" font-size="13">FY2026 so far: 2,167.4 GWh of solar switched off across 9 grid areas (3.7%)</text><text class="fade" style="animation-delay:0.70s" x="20" y="144" fill="#7f88b3" font-size="13">kyushu: 736 curtailed hours this fiscal year · data to 2026-12-18</text>
+</svg>
