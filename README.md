@@ -1,8 +1,11 @@
-<img src="assets/wave-top.svg" width="100%" alt="">
+<img src="assets/banner.svg" width="100%" alt="dusk over a tokyo skyline, with birds drifting across">
 
 # motivated & aspiring big data engineer (with ML focus)
 
-<img src="assets/typing.svg" alt="pipelines that hold up when the data gets big · machine learning on top, honest numbers first · tokyo → madrid → next stop: big data × ml · know you are loved. know it, own it.">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/typing-light.svg">
+  <img src="assets/typing.svg" alt="know you are loved. know it, own it.">
+</picture>
 
 **big data engineering × machine learning · data & business analytics + business administration @ IE university · born and raised in tokyo 🇯🇵**
 
@@ -16,7 +19,7 @@ before uni i spent three years working part-time in tokyo, managing a ramen shop
 
 **know you are loved. know it, own it.**
 
-[![linkedin](https://img.shields.io/badge/linkedin-hiroyukisen-1a1b26?style=flat-square&logo=linkedin&logoColor=7aa2f7&labelColor=24283b&color=1a1b26)](https://linkedin.com/in/hiroyukisen) [![email](https://img.shields.io/badge/email-senhiroyuki99%40gmail.com-1a1b26?style=flat-square&logo=gmail&logoColor=f7768e&labelColor=24283b&color=1a1b26)](mailto:senhiroyuki99@gmail.com) [![portfolio](https://img.shields.io/badge/portfolio-hiroyukisen.com-1a1b26?style=flat-square&logo=googlechrome&logoColor=e0af68&labelColor=24283b&color=1a1b26)](https://hiroyukisen.com) [![unsplash](https://img.shields.io/badge/unsplash-%40hiroyukisenn-1a1b26?style=flat-square&logo=unsplash&logoColor=c0caf5&labelColor=24283b&color=1a1b26)](https://unsplash.com/@hiroyukisenn)
+[![linkedin](https://img.shields.io/badge/linkedin-hiroyukisen-1a1b26?style=flat-square&labelColor=24283b&color=1a1b26)](https://linkedin.com/in/hiroyukisen) [![email](https://img.shields.io/badge/email-senhiroyuki99%40gmail.com-1a1b26?style=flat-square&labelColor=24283b&color=1a1b26)](mailto:senhiroyuki99@gmail.com) [![portfolio](https://img.shields.io/badge/portfolio-hiroyukisen.com-1a1b26?style=flat-square&labelColor=24283b&color=1a1b26)](https://hiroyukisen.com) [![unsplash](https://img.shields.io/badge/unsplash-%40hiroyukisenn-1a1b26?style=flat-square&labelColor=24283b&color=1a1b26)](https://unsplash.com/@hiroyukisenn)
 
 <p align="center">
   <a href="assets/fuji.svg"><img src="assets/fuji.svg" alt="Mount Fuji turning slowly in 3D at dusk, with a red sun and a passing train, drawn in colour ASCII" width="620"></a>
@@ -25,22 +28,14 @@ before uni i spent three years working part-time in tokyo, managing a ramen shop
 ## dashboard
 
 <p>
-  <img src="assets/stats.svg" width="49%" alt="github stats">
-  <img src="assets/streak.svg" width="49%" alt="contribution streak">
-</p>
-<p>
-  <img src="assets/langs.svg" width="49%" alt="top languages">
-  <img src="assets/activity.svg" width="49%" alt="contributions per day, last 60 days">
-</p>
-<p>
-  <a href="https://github.com/knowyouareloved/kaze"><img src="assets/kaze.svg" width="99%" alt="kaze live: daily build progress, tests, and solar curtailment across Japan this fiscal year"></a>
+  <img src="assets/stats.svg" width="50%" alt="github stats"><img src="assets/streak.svg" width="50%" alt="contribution streak">
+  <img src="assets/langs.svg" width="50%" alt="top languages"><img src="assets/activity.svg" width="50%" alt="contributions per day, last 60 days">
+  <a href="https://github.com/knowyouareloved/kaze"><img src="assets/kaze.svg" width="100%" alt="kaze live: daily build progress, tests, and solar curtailment across Japan this fiscal year"></a>
 </p>
 
 <sub>rebuilt every day by a github actions job in this repo (<code>scripts/cards.py</code>): numbers come straight from the github api and kaze's own data, no third-party stat services.</sub>
 
 ## lately
-
-<img src="assets/departures.svg" width="99%" alt="departures board: kaze, tokyo comps, spendscape, chatty analyzer">
 
 **[kaze 風](https://github.com/knowyouareloved/kaze)** · building now  
 on sunny days japan switches solar farms off because the grid can't take the power (出力制御). a 60-day build in public toward a live nightly forecast of tomorrow's solar power and the chance it gets switched off: the grid operators' half-hourly data, archived weather forecasts and a pvlib physics model, lightgbm with probability ranges and calibrated probabilities, honest rolling backtests, and a github actions pipeline that scores itself every day. one shippable step a day, tests and ci from day one.
@@ -98,8 +93,6 @@ running the club's treasury.
 [![skills](https://skillicons.dev/icons?i=py,r,js,html,css,mongodb,redis,docker,linux,git,githubactions,ps,ai&theme=dark)](https://github.com/knowyouareloved)
 
 also: `SQL` `DuckDB` `Neo4j` `Excel` `Lightroom`
-
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=knowyouareloved&layout=compact)
 
 **languages**  
 english and japanese (fluent), mandarin and shanghainese (basic), spanish (learning)
