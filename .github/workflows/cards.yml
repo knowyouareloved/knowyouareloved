@@ -1,0 +1,41 @@
+name: profile cards
+
+# Rebuilds the animated dashboard cards in assets/ every day from the GitHub API
+# and kaze's own data (scripts/cards.py). No third-party stat services.
+
+on:
+  schedule:
+    - cron: "37 22 * * *"   # 07:37 JST / 23:37 Madrid, after kaze's nightly jobs
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/cards.py", ".github/workflows/cards.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build cards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/cards.py
+      - name: Commit if changed
+        run: |
+          git add assets/*.svg
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "cards: daily refresh"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
