@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="44" viewBox="0 0 620 44" role="img" aria-label="know you are loved. know it, own it.">
+<title>know you are loved. know it, own it.</title>
+<style>
+text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif} .mono{font-family:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace}
+.fade{animation:fade .6s ease backwards}
+@keyframes fade{from{opacity:0}}
+#clip{transform-origin:2px 0;animation:type 2.2s .4s steps(36) backwards}@keyframes type{from{transform:scaleX(0)}}.caret{opacity:0;animation:move 2.2s .4s steps(36) backwards,blink 1.1s 2.6s step-end 4}@keyframes move{from{transform:translateX(-388.8px);opacity:1}to{opacity:1}}@keyframes blink{0%{opacity:1}50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<clipPath id="k"><rect id="clip" x="2" y="0" width="392.8" height="44"/></clipPath><text x="2" y="28" fill="#8f5e15" font-size="18" class="mono" textLength="388.8" lengthAdjust="spacing" clip-path="url(#k)">know you are loved. know it, own it.</text><rect class="caret" x="393.8" y="13" width="9" height="19" fill="#8f5e15"/>
+</svg>
