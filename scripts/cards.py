@@ -181,69 +181,142 @@ def typing(color=GOLD):
 
 
 def banner(light=False):
-    # outer space on a transparent background, so it melts into the page: a few hundred stars, a soft blue
-    # nebula, "ie" as the bright blue star with its own glow, and three small starships drifting by.
-    # Fixed seed, so it is identical every day (no noisy commits). light=True is the variant for GitHub's light theme.
+    # A deep-space scene on a transparent background (it melts into GitHub's page):
+    # the Milky Way as a diagonal band of dust and stars, "ie" as the blue star that lights everything,
+    # Saturn with tilted rings, a blue ocean world with a thin atmosphere, a small red planet, a moon,
+    # and one original starship (long spine, spinning habitat ring, solar wings) drifting slowly across.
+    # Everything lit from the "ie" star. Fixed seed, identical every day. light=True: variant for the light theme.
     import random
-    rnd = random.Random(11)
-    W, H = 900, 220
+    rnd = random.Random(23)
+    W, H = 900, 250
     IE = "#1f5fff" if not light else "#1747c9"
     STAR = "#e6ecff" if not light else "#3b4261"
-    defs = ('<defs>'
-            '<radialGradient id="halo" cx=".5" cy=".5" r=".5">'
-            f'<stop offset="0" stop-color="{IE}" stop-opacity=".55"/><stop offset=".35" stop-color="{IE}" stop-opacity=".18"/>'
-            f'<stop offset="1" stop-color="{IE}" stop-opacity="0"/></radialGradient>'
-            '<radialGradient id="neb1" cx=".5" cy=".5" r=".5">'
-            f'<stop offset="0" stop-color="#7aa2f7" stop-opacity="{.16 if not light else .10}"/><stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/></radialGradient>'
-            '<radialGradient id="neb2" cx=".5" cy=".5" r=".5">'
-            f'<stop offset="0" stop-color="#bb9af7" stop-opacity="{.13 if not light else .08}"/><stop offset="1" stop-color="#bb9af7" stop-opacity="0"/></radialGradient>'
-            '<linearGradient id="flame" x1="1" y1="0" x2="0" y2="0">'
-            '<stop offset="0" stop-color="#7dcfff" stop-opacity=".9"/><stop offset="1" stop-color="#7dcfff" stop-opacity="0"/></linearGradient>'
-            '</defs>')
+    sx, sy = 655, 112                              # the "ie" star: the light source
+    def lit(cx, cy):                               # gradient focus toward the star
+        dx, dy = sx - cx, sy - cy
+        n = (dx * dx + dy * dy) ** .5 or 1
+        return .5 + .32 * dx / n, .5 + .32 * dy / n
+    d = '<defs>'
+    d += ('<radialGradient id="halo" cx=".5" cy=".5" r=".5">'
+          f'<stop offset="0" stop-color="#ffffff" stop-opacity="{.55 if not light else .35}"/>'
+          f'<stop offset=".12" stop-color="{IE}" stop-opacity=".55"/><stop offset=".45" stop-color="{IE}" stop-opacity=".14"/>'
+          f'<stop offset="1" stop-color="{IE}" stop-opacity="0"/></radialGradient>')
+    op = 1 if not light else .65
+    d += ('<linearGradient id="mw" x1="0" y1="0" x2="1" y2="0">'
+          '<stop offset="0" stop-color="#bb9af7" stop-opacity="0"/>'
+          f'<stop offset=".3" stop-color="#bb9af7" stop-opacity="{.10*op}"/>'
+          f'<stop offset=".55" stop-color="#e0c3a0" stop-opacity="{.13*op}"/>'
+          f'<stop offset=".8" stop-color="#7aa2f7" stop-opacity="{.10*op}"/>'
+          '<stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/></linearGradient>'
+          '<filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>'
+          '<filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>')
+    def planet(pid, cx, cy, c0, c1, c2):
+        fx, fy = lit(cx, cy)
+        return (f'<radialGradient id="{pid}" cx="{fx:.2f}" cy="{fy:.2f}" r=".75" fx="{fx:.2f}" fy="{fy:.2f}">'
+                f'<stop offset="0" stop-color="{c0}"/><stop offset=".55" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></radialGradient>')
+    # Saturn, ocean world, red planet, moon
+    SAT = (205, 128, 34); OCE = (430, 186, 21); RED_ = (858, 70, 9); MOON = (465, 166, 5)
+    d += planet("gSat", SAT[0], SAT[1], "#f3dcae", "#c89f6a", "#3a2a1e")
+    d += planet("gOce", OCE[0], OCE[1], "#9be7ff", "#2f74c9", "#0b1a3a")
+    d += planet("gRed", RED_[0], RED_[1], "#ffb38a", "#c4563a", "#3a120c")
+    d += planet("gMoon", MOON[0], MOON[1], "#f2f4ff", "#9aa3c7", "#2a2f4a")
+    d += ('<linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">'
+          '<stop offset="0" stop-color="#e8d2a6" stop-opacity=".15"/><stop offset=".25" stop-color="#e8d2a6" stop-opacity=".85"/>'
+          '<stop offset=".5" stop-color="#b99568" stop-opacity=".5"/><stop offset=".75" stop-color="#f1dfba" stop-opacity=".9"/>'
+          '<stop offset="1" stop-color="#e8d2a6" stop-opacity=".2"/></linearGradient>'
+          '<linearGradient id="flame" x1="1" y1="0" x2="0" y2="0">'
+          '<stop offset="0" stop-color="#bfe8ff"/><stop offset=".25" stop-color="#7dcfff" stop-opacity=".8"/>'
+          '<stop offset="1" stop-color="#7dcfff" stop-opacity="0"/></linearGradient>'
+          '<linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">'
+          + ('<stop offset="0" stop-color="#e3e8ff"/><stop offset="1" stop-color="#6b739c"/>' if not light else
+             '<stop offset="0" stop-color="#8a93b8"/><stop offset="1" stop-color="#3b4261"/>') +
+          '</linearGradient>'
+          f'<clipPath id="satBack"><rect x="{SAT[0]-90}" y="{SAT[1]-60}" width="180" height="60"/></clipPath>'
+          f'<clipPath id="satFront"><rect x="{SAT[0]-90}" y="{SAT[1]}" width="180" height="60"/></clipPath>')
+    d += '</defs>'
     b = ""
-    # nebula clouds, edges fade to nothing
-    b += f'<ellipse cx="610" cy="96" rx="330" ry="120" fill="url(#neb1)"/>'
-    b += f'<ellipse cx="230" cy="140" rx="260" ry="90" fill="url(#neb2)"/>'
-    # stars: many faint, a few bright; some twinkle. Fade toward the top and bottom edges so it blends.
-    for i in range(170):
+    # Milky Way: a soft dusty band, then a dense river of tiny stars along it
+    b += (f'<g transform="rotate(-14 450 125)"><ellipse cx="450" cy="125" rx="470" ry="46" fill="url(#mw)" filter="url(#soft)"/>'
+          f'<ellipse cx="470" cy="128" rx="300" ry="16" fill="#0d1117" fill-opacity="{.35 if not light else 0}" filter="url(#soft)"/></g>')
+    import math as _m
+    ang = _m.radians(-14)
+    for i in range(520):
+        t = rnd.uniform(-460, 460)
+        off = rnd.gauss(0, 20 if i % 3 else 40)
+        x = 450 + t * _m.cos(ang) - off * _m.sin(ang)
+        y = 125 + t * _m.sin(ang) + off * _m.cos(ang)
+        if not (2 < x < W - 2 and 2 < y < H - 2):
+            continue
+        fade = max(0, 1 - abs(t) / 470) * max(0, 1 - abs(off) / 90)
+        b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice((.35,.45,.55,.7))}" fill="{STAR}" fill-opacity="{.15 + .55*fade:.2f}"/>'
+    # scattered field stars, a few twinkling, fading toward top/bottom edges
+    for i in range(140):
         x, y = rnd.uniform(4, W - 4), rnd.uniform(4, H - 4)
         edge = min(y, H - y) / (H / 2)
-        op = rnd.uniform(.2, .75) * (.35 + .65 * edge)
-        r = rnd.choice((.5, .6, .7, .8, 1.0, 1.0, 1.3)) if i % 23 else 1.6
-        cls = ' class="tw"' if i % 9 == 0 else ""
-        col = STAR if i % 13 else ("#7dcfff" if i % 2 else "#e0af68")
-        b += f'<circle{cls} cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{col}" fill-opacity="{op:.2f}" style="animation-delay:{(i*.53) % 6:.1f}s"/>'
-    # "ie" as the star: halo, soft pulse, plain lowercase lettering (not a logo)
-    sx, sy = 640, 112
-    b += (f'<ellipse class="pulse" cx="{sx}" cy="{sy}" rx="150" ry="110" fill="url(#halo)"/>'
-          f'<text x="{sx}" y="{sy + 19}" text-anchor="middle" fill="{IE}" font-size="56" font-weight="700" '
+        r = 1.5 if i % 29 == 0 else rnd.choice((.5, .7, .9, 1.1))
+        cls = ' class="tw"' if i % 8 == 0 else ""
+        col = STAR if i % 17 else ("#7dcfff" if i % 2 else "#e0af68")
+        b += (f'<circle{cls} cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{col}" fill-opacity="{rnd.uniform(.25,.85)*(.4+.6*edge):.2f}" '
+              f'style="animation-delay:{(i*.61) % 6:.1f}s"/>')
+    # the ie star: wide halo, slow pulse, plain lowercase lettering
+    b += (f'<ellipse class="pulse" cx="{sx}" cy="{sy}" rx="170" ry="120" fill="url(#halo)"/>'
+          f'<g filter="url(#soft2)" opacity=".7"><text x="{sx}" y="{sy+19}" text-anchor="middle" fill="{IE}" font-size="56" font-weight="700" '
+          f'font-family="\'Avenir Next\', \'Helvetica Neue\', Helvetica, Arial, sans-serif" letter-spacing="-1">ie</text></g>'
+          f'<text x="{sx}" y="{sy+19}" text-anchor="middle" fill="{IE}" font-size="56" font-weight="700" '
           f'font-family="\'Avenir Next\', \'Helvetica Neue\', Helvetica, Arial, sans-serif" letter-spacing="-1">ie</text>')
+    # Saturn: back half of the rings, the planet with faint bands, then the front half of the rings
+    cx, cy, r = SAT
+    rings = (f'<ellipse cx="{cx}" cy="{cy}" rx="{r*2.35:.0f}" ry="{r*.62:.0f}" fill="none" stroke="url(#ring)" stroke-width="7"/>'
+             f'<ellipse cx="{cx}" cy="{cy}" rx="{r*1.85:.0f}" ry="{r*.48:.0f}" fill="none" stroke="url(#ring)" stroke-width="4" stroke-opacity=".7"/>')
+    b += f'<g transform="rotate(-16 {cx} {cy})"><g clip-path="url(#satBack)">{rings}</g></g>'
+    b += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#gSat)"/>'
+    for k, (dy, w, o) in enumerate([(-14, 3, .18), (-5, 2, .14), (6, 4, .16), (16, 2, .12)]):
+        half = (r * r - dy * dy) ** .5
+        b += f'<path d="M{cx-half:.1f},{cy+dy} Q{cx},{cy+dy+4} {cx+half:.1f},{cy+dy}" stroke="#7a5a3a" stroke-width="{w}" stroke-opacity="{o}" fill="none" transform="rotate(-16 {cx} {cy})"/>'
+    b += f'<g transform="rotate(-16 {cx} {cy})"><g clip-path="url(#satFront)">{rings}</g></g>'
+    # ocean world with a thin glowing atmosphere on the lit side, and its moon
+    cx, cy, r = OCE
+    fx, fy = lit(cx, cy)
+    b += (f'<circle cx="{cx}" cy="{cy}" r="{r+2.5}" fill="none" stroke="#7dcfff" stroke-opacity=".35" stroke-width="2.5" filter="url(#soft2)"/>'
+          f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#gOce)"/>'
+          f'<path d="M{cx-12},{cy-6} q6,-5 12,-1 q5,3 10,-2" stroke="#e6f7ff" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+          f'<path d="M{cx-8},{cy+8} q7,-3 14,1" stroke="#e6f7ff" stroke-opacity=".25" stroke-width="1.3" fill="none" stroke-linecap="round"/>')
+    b += f'<g class="orbit" style="transform-origin:{cx}px {cy}px"><circle cx="{MOON[0]}" cy="{MOON[1]}" r="{MOON[2]}" fill="url(#gMoon)"/></g>'
+    # small red planet far right
+    b += f'<circle cx="{RED_[0]}" cy="{RED_[1]}" r="{RED_[2]}" fill="url(#gRed)"/>'
+    # one original starship: long spine, command module, spinning habitat ring, solar wings, engine glow
+    hullc = "url(#hull)"
+    ship = (f'<path class="burn" d="M-52,-3 L-110,0 L-52,3 Z" fill="url(#flame)"/>'
+            f'<path class="burn" d="M-52,-7 L-86,-6 L-52,-5 Z M-52,5 L-86,6 L-52,7 Z" fill="url(#flame)" opacity=".7"/>'
+            f'<rect x="-52" y="-8" width="10" height="16" rx="2" fill="{hullc}"/>'                 # engine block
+            f'<rect x="-42" y="-2" width="70" height="4" fill="{hullc}"/>'                         # spine
+            f'<rect x="-30" y="-15" width="26" height="6" fill="#33406a" stroke="{hullc}" stroke-width=".6"/>'   # solar wing up
+            f'<rect x="-30" y="9" width="26" height="6" fill="#33406a" stroke="{hullc}" stroke-width=".6"/>'     # solar wing down
+            f'<line x1="-17" y1="-9" x2="-17" y2="9" stroke="{hullc}" stroke-width="1"/>'
+            f'<g transform="translate(4,0)"><ellipse cx="0" cy="0" rx="4.5" ry="13" fill="none" stroke="{hullc}" stroke-width="2.4"/>'
+            f'<g class="spin"><line x1="0" y1="-13" x2="0" y2="13" stroke="{hullc}" stroke-width=".8" stroke-dasharray="3 4"/></g></g>'
+            f'<path d="M28,-6 L46,-3 Q54,0 46,3 L28,6 Z" fill="{hullc}"/>'                          # command module
+            f'<rect x="38" y="-1.6" width="7" height="3.2" rx="1.2" fill="#7dcfff"/>'
+            f'<circle class="tw" cx="-46" cy="-8" r="1.1" fill="#f7768e" style="animation-duration:1.4s"/>')
+    x0, y0, s_, dur = 300, 52, .78, 70
+    delay = -dur * (x0 + 120) / (W + 240)
+    b += (f'<g transform="translate({x0},{y0}) scale({s_}) rotate(-5)"><g class="fly" style="animation-duration:{dur}s;animation-delay:{delay:.1f}s;'
+          f'--from:{-x0/s_ - 140:.0f}px;--to:{(W - x0)/s_ + 140:.0f}px"><g class="bob">{ship}</g></g></g>')
     # a shooting star now and then
-    b += f'<line class="shoot" x1="0" y1="0" x2="60" y2="0" stroke="{STAR}" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".8"/>'
-    # three small starships (original simple shapes): body, cockpit, fin, engine glow; drifting slowly across
-    ships = [(120, 58, 1.0, 46), (360, 168, .75, 62), (780, 44, .6, 74)]
-    hull = "#c0caf5" if not light else "#565f89"
-    for k, (x, y, s, dur) in enumerate(ships):
-        delay = -dur * (x + 60) / (W + 120)
-        b += (f'<g transform="translate({x},{y}) scale({s})"><g class="fly" style="animation-duration:{dur}s;animation-delay:{delay:.1f}s;'
-              f'--from:{-x/s - 60:.0f}px;--to:{(W - x)/s + 60:.0f}px">'
-              f'<g class="bob" style="animation-delay:{k*.7:.1f}s">'
-              f'<path class="burn" d="M-14,-2.5 L-34,0 L-14,2.5 Z" fill="url(#flame)"/>'
-              f'<path d="M-14,-5 L8,-5 Q18,-4 22,0 Q18,4 8,5 L-14,5 Z" fill="{hull}"/>'
-              f'<path d="M-10,-5 L-16,-12 L-4,-5 Z M-10,5 L-16,12 L-4,5 Z" fill="{hull}" fill-opacity=".8"/>'
-              f'<circle cx="9" cy="0" r="2.6" fill="#7dcfff"/></g></g></g>')
+    b += f'<line class="shoot" x1="0" y1="0" x2="70" y2="0" stroke="{STAR}" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".85"/>'
     css = (".tw{animation:tw 4.5s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}"
            ".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite}"
-           "@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}"
-           ".fly{animation:fly linear infinite}"
-           "@keyframes fly{from{transform:translate(var(--from),0)}to{transform:translate(var(--to),0)}}"
-           ".bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}"
-           ".burn{transform-box:fill-box;transform-origin:right center;animation:burn .35s ease-in-out infinite alternate}"
-           "@keyframes burn{to{transform:scaleX(.6);opacity:.6}}"
-           ".shoot{opacity:0;animation:shoot 9s 2s ease-out infinite}"
-           "@keyframes shoot{0%{opacity:0;transform:translate(80px,30px) rotate(18deg)}2%{opacity:1}"
-           "9%{opacity:0;transform:translate(420px,150px) rotate(18deg)}100%{opacity:0;transform:translate(420px,150px) rotate(18deg)}}")
-    return svg(W, H, defs + b, "outer space: stars, a soft nebula, ie as a bright blue star, small starships drifting by", css)
+           "@keyframes pulse{50%{transform:scale(1.07);opacity:.8}}"
+           ".fly{animation:fly linear infinite}@keyframes fly{from{transform:translate(var(--from),0)}to{transform:translate(var(--to),0)}}"
+           ".bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}"
+           ".burn{transform-box:fill-box;transform-origin:right center;animation:burn .3s ease-in-out infinite alternate}"
+           "@keyframes burn{to{transform:scaleX(.7);opacity:.65}}"
+           ".spin{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}@keyframes spin{to{transform:scaleX(-1)}}"
+           ".orbit{animation:orbit 22s linear infinite}@keyframes orbit{to{transform:rotate(-360deg)}}"
+           ".shoot{opacity:0;animation:shoot 11s 3s ease-out infinite}"
+           "@keyframes shoot{0%{opacity:0;transform:translate(560px,20px) rotate(24deg)}2%{opacity:1}"
+           "8%{opacity:0;transform:translate(820px,140px) rotate(24deg)}100%{opacity:0;transform:translate(820px,140px) rotate(24deg)}}")
+    return svg(W, H, d + b, "deep space: the milky way, ie as a blue star, saturn, an ocean world with its moon, a red planet, and a starship", css)
 
 def stats(c):
     W, H = 444, 190

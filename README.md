@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=3">
-  <img src="assets/banner.svg?v=3" width="100%" alt="outer space: stars, a soft nebula, ie as a bright blue star, small starships drifting by">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=4">
+  <img src="assets/banner.svg?v=4" width="100%" alt="deep space: the milky way, ie as a blue star, saturn, an ocean world with its moon, a red planet, and a starship">
 </picture>
 
 # motivated & aspiring big data engineer (with ML focus)
