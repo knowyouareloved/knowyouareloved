@@ -3,7 +3,6 @@
 Writes animated SVGs into assets/ (stdlib only, no third-party services):
   banner.svg       dusk over a tokyo skyline with birds drifting across (fixed seed: identical every day)
   typing.svg       "know you are loved." typed in once (typing-light.svg: same, for github's light theme)
-  wave-bottom.svg  thin animated wave lines for the footer
   stats.svg        contributions / commits / PRs / repos
   streak.svg       active days, current and longest contribution streak
   langs.svg        top languages across public repos (by bytes)
@@ -259,24 +258,6 @@ def banner():
     return svg(W, H, defs + f'<g clip-path="url(#frame)">{b}</g>', "dusk over a tokyo skyline, with birds drifting across", css)
 
 
-def wave(flip=False):
-    # three thin lines drifting at different speeds: quiet on both github themes. Each path runs one full
-    # period (P) past the right edge and slides left by exactly P, so the loop has no jump.
-    W, H, P = 900, 28, 450
-
-    def path(phase, amp, y):
-        pts = [f"{x},{y + amp * math.sin(2 * math.pi * x / P + phase):.1f}" for x in range(0, W + P + 1, 15)]
-        return "M" + " L".join(pts)
-    g = "" if not flip else f' transform="translate(0,{H}) scale(1,-1)"'
-    body = (f'<g{g} fill="none" stroke-linecap="round">'
-            f'<path class="w1" d="{path(0, 5, 12)}" stroke="{PURPLE}" stroke-width="1.5" stroke-opacity=".55"/>'
-            f'<path class="w2" d="{path(1.6, 4, 15)}" stroke="{BLUE}" stroke-width="1.5" stroke-opacity=".7"/>'
-            f'<path class="w3" d="{path(3.1, 3, 18)}" stroke="{GOLD}" stroke-width="2" stroke-opacity=".9"/></g>')
-    css = (f".w1{{animation:sl 26s linear infinite}}.w2{{animation:sl 34s linear infinite}}.w3{{animation:sl 20s linear infinite}}"
-           f"@keyframes sl{{from{{transform:translateX(0)}}to{{transform:translateX(-{P}px)}}}}")
-    return svg(W, H, body, "wave", css)
-
-
 def stats(c):
     W, H = 444, 190
     rows = [("contributions, last 12 months", fmt(c and c["total"]), GOLD),
@@ -414,7 +395,7 @@ def main():
     c = safe(contributions) if TOKEN else None
     L = safe(languages)
     k = safe(kaze)
-    files = {"typing.svg": typing(), "typing-light.svg": typing(GOLD_DAY), "banner.svg": banner(), "wave-bottom.svg": wave(True),
+    files = {"typing.svg": typing(), "typing-light.svg": typing(GOLD_DAY), "banner.svg": banner(), 
              "stats.svg": stats(c), "streak.svg": streaks(c), "langs.svg": langs(L), "activity.svg": activity(c),
              "kaze.svg": kaze_card(k)}
     for name, s in files.items():

@@ -7,7 +7,7 @@
   <img src="assets/typing.svg" alt="know you are loved. know it, own it.">
 </picture>
 
-**big data engineering × machine learning · data & business analytics + business administration @ IE university · born and raised in tokyo 🇯🇵**
+**data & business analytics + business administration @ IE university · born and raised in tokyo 🇯🇵**
 
 i'm hiroyuki sen (hiro), a dual-degree student at IE University in madrid (class of 2029).  
 i was born and raised in tokyo, i'm half chinese, and i did the ib diploma at st. mary's international school.
@@ -16,8 +16,6 @@ i study data analytics, but the part i enjoy most is the engineering underneath 
 i like building the whole pipeline myself, from pulling and parsing messy public data to the models and charts that turn it into an answer someone can act on. i care about getting the numbers right before opinions get attached to them. right now i'm pointing all of this at energy and climate, because i love nature.
 
 before uni i spent three years working part-time in tokyo, managing a ramen shop floor and teaching english, so i'm used to real responsibility and real customers.
-
-**know you are loved. know it, own it.**
 
 [![linkedin](https://img.shields.io/badge/linkedin-hiroyukisen-1a1b26?style=flat-square&labelColor=24283b&color=1a1b26)](https://linkedin.com/in/hiroyukisen) [![email](https://img.shields.io/badge/email-senhiroyuki99%40gmail.com-1a1b26?style=flat-square&labelColor=24283b&color=1a1b26)](mailto:senhiroyuki99@gmail.com) [![portfolio](https://img.shields.io/badge/portfolio-hiroyukisen.com-1a1b26?style=flat-square&labelColor=24283b&color=1a1b26)](https://hiroyukisen.com) [![unsplash](https://img.shields.io/badge/unsplash-%40hiroyukisenn-1a1b26?style=flat-square&labelColor=24283b&color=1a1b26)](https://unsplash.com/@hiroyukisenn)
 
@@ -32,8 +30,6 @@ before uni i spent three years working part-time in tokyo, managing a ramen shop
   <img src="assets/langs.svg" width="50%" alt="top languages"><img src="assets/activity.svg" width="50%" alt="contributions per day, last 60 days">
   <a href="https://github.com/knowyouareloved/kaze"><img src="assets/kaze.svg" width="100%" alt="kaze live: daily build progress, tests, and solar curtailment across Japan this fiscal year"></a>
 </p>
-
-<sub>rebuilt every day by a github actions job in this repo (<code>scripts/cards.py</code>): numbers come straight from the github api and kaze's own data, no third-party stat services.</sub>
 
 ## lately
 
@@ -100,4 +96,3 @@ english and japanese (fluent), mandarin and shanghainese (basic), spanish (learn
 **hobbies**  
 snowboarding, photography ([unsplash](https://unsplash.com/@hiroyukisenn)), cycling, and wrestling back at school.
 
-<img src="assets/wave-bottom.svg" width="100%" alt="">
