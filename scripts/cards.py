@@ -180,85 +180,70 @@ def typing(color=GOLD):
     return svg(W, H, body, line, css)
 
 
-def banner():
-    # a quiet dusk over a tokyo-ish skyline: sky, sun, two mountain ranges, two rows of buildings with a few
-    # lit windows, one tower, and a handful of birds drifting across. Fixed seed, so it is the same every day.
+def banner(light=False):
+    # outer space on a transparent background, so it melts into the page: a few hundred stars, a soft blue
+    # nebula, "ie" as the bright blue star with its own glow, and three small starships drifting by.
+    # Fixed seed, so it is identical every day (no noisy commits). light=True is the variant for GitHub's light theme.
     import random
-    rnd = random.Random(7)
-    W, H = 900, 200
+    rnd = random.Random(11)
+    W, H = 900, 220
+    IE = "#1f5fff" if not light else "#1747c9"
+    STAR = "#e6ecff" if not light else "#3b4261"
     defs = ('<defs>'
-            '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
-            f'<stop offset="0" stop-color="{BG}"/><stop offset=".3" stop-color="#2b2a4c"/>'
-            '<stop offset=".5" stop-color="#5b4568"/><stop offset=".64" stop-color="#b07c6c"/>'
-            f'<stop offset=".74" stop-color="{GOLD}"/></linearGradient>'
-            '<radialGradient id="glow" cx=".5" cy=".5" r=".5">'
-            f'<stop offset="0" stop-color="{GOLD}" stop-opacity=".45"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
-            '<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0" stop-color="#bb9af7" stop-opacity="0"/><stop offset="1" stop-color="#bb9af7" stop-opacity=".18"/></linearGradient>'
-            f'<clipPath id="frame"><rect x="0" y="0" width="{W}" height="{H}" rx="10"/></clipPath></defs>')
-    b = f'<rect x="0" y="0" width="{W}" height="{H}" fill="url(#sky)"/>'
-    # stars, only in the dark top of the sky; three of them breathe slowly
-    for i in range(22):
-        x, y, r = rnd.uniform(10, W - 10), rnd.uniform(8, 62), rnd.choice((.7, .9, 1.1))
-        cls = ' class="tw"' if i % 7 == 0 else ""
-        b += f'<circle{cls} cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{FG}" fill-opacity="{rnd.uniform(.25, .6):.2f}" style="animation-delay:{i*.37:.1f}s"/>'
-    # glow low on the horizon
-    def ridge_y(x, base, amps, phase):
-        return base - sum(a * math.sin(2 * math.pi * x / p + ph) for a, p, ph in zip(amps, (520, 230, 97), phase))
-
-    def ridge(base, amps, phase, color, op):
-        pts = [f"{x},{ridge_y(x, base, amps, phase):.1f}" for x in range(0, W + 1, 10)]
-        return f'<path d="M0,{H} L{" L".join(pts)} L{W},{H} Z" fill="{color}" fill-opacity="{op}"/>'
-    far = (128, (16, 9, 3), (0.6, 2.1, 0.3))
-    sx = 655
-    sy = ridge_y(sx, *far) - 6
-    # in place of the sun: "ie" in plain lowercase lettering (not a logo), sitting on the ridge
-    b += (f'<ellipse cx="{sx}" cy="{sy + 8:.0f}" rx="190" ry="78" fill="url(#glow)"/>'
-          f'<text x="{sx}" y="{sy + 3:.0f}" text-anchor="middle" fill="{BLUE}" font-size="54" font-weight="600" '
+            '<radialGradient id="halo" cx=".5" cy=".5" r=".5">'
+            f'<stop offset="0" stop-color="{IE}" stop-opacity=".55"/><stop offset=".35" stop-color="{IE}" stop-opacity=".18"/>'
+            f'<stop offset="1" stop-color="{IE}" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="neb1" cx=".5" cy=".5" r=".5">'
+            f'<stop offset="0" stop-color="#7aa2f7" stop-opacity="{.16 if not light else .10}"/><stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="neb2" cx=".5" cy=".5" r=".5">'
+            f'<stop offset="0" stop-color="#bb9af7" stop-opacity="{.13 if not light else .08}"/><stop offset="1" stop-color="#bb9af7" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="flame" x1="1" y1="0" x2="0" y2="0">'
+            '<stop offset="0" stop-color="#7dcfff" stop-opacity=".9"/><stop offset="1" stop-color="#7dcfff" stop-opacity="0"/></linearGradient>'
+            '</defs>')
+    b = ""
+    # nebula clouds, edges fade to nothing
+    b += f'<ellipse cx="610" cy="96" rx="330" ry="120" fill="url(#neb1)"/>'
+    b += f'<ellipse cx="230" cy="140" rx="260" ry="90" fill="url(#neb2)"/>'
+    # stars: many faint, a few bright; some twinkle. Fade toward the top and bottom edges so it blends.
+    for i in range(170):
+        x, y = rnd.uniform(4, W - 4), rnd.uniform(4, H - 4)
+        edge = min(y, H - y) / (H / 2)
+        op = rnd.uniform(.2, .75) * (.35 + .65 * edge)
+        r = rnd.choice((.5, .6, .7, .8, 1.0, 1.0, 1.3)) if i % 23 else 1.6
+        cls = ' class="tw"' if i % 9 == 0 else ""
+        col = STAR if i % 13 else ("#7dcfff" if i % 2 else "#e0af68")
+        b += f'<circle{cls} cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{col}" fill-opacity="{op:.2f}" style="animation-delay:{(i*.53) % 6:.1f}s"/>'
+    # "ie" as the star: halo, soft pulse, plain lowercase lettering (not a logo)
+    sx, sy = 640, 112
+    b += (f'<ellipse class="pulse" cx="{sx}" cy="{sy}" rx="150" ry="110" fill="url(#halo)"/>'
+          f'<text x="{sx}" y="{sy + 19}" text-anchor="middle" fill="{IE}" font-size="56" font-weight="700" '
           f'font-family="\'Avenir Next\', \'Helvetica Neue\', Helvetica, Arial, sans-serif" letter-spacing="-1">ie</text>')
-    b += ridge(*far, "#3d3b66", "1")
-    b += ridge(146, (10, 6, 2), (2.4, 0.9, 1.7), "#2c2b4a", "1")
-    b += f'<rect x="0" y="110" width="{W}" height="60" fill="url(#haze)"/>'
-
-    # two rows of buildings: a lighter row behind, a dark row in front with a few lit windows
-    def row(color, hmin, hmax, wmin, wmax, lit):
-        out, x = "", -4
-        while x < W:
-            w = rnd.randint(wmin, wmax)
-            h = rnd.randint(hmin, hmax)
-            y = H - h
-            out += f'<rect x="{x}" y="{y}" width="{w}" height="{h + 1}" fill="{color}"/>'
-            if lit:
-                for wy in range(y + 6, H - 6, 7):
-                    for wx in range(x + 4, x + w - 4, 6):
-                        if rnd.random() < lit:
-                            out += f'<rect x="{wx}" y="{wy}" width="2.5" height="3" fill="{GOLD}" fill-opacity="{rnd.uniform(.45, .85):.2f}"/>'
-            x += w + rnd.choice((0, 0, 1, 2))
-        return out
-    b += row("#24253b", 34, 78, 16, 34, 0)
-    # a slim tower, tokyo-tower-like, behind the front row
-    tx = 214
-    b += (f'<path d="M{tx-15},{H} L{tx-3},118 L{tx-2},96 L{tx-1},70 L{tx+1},70 L{tx+2},96 L{tx+3},118 L{tx+15},{H} Z" fill="#1d1e30"/>'
-          f'<rect x="{tx-6}" y="116" width="12" height="4" fill="#1d1e30"/><rect x="{tx-4}" y="94" width="8" height="3" fill="#1d1e30"/>'
-          f'<circle class="beacon" cx="{tx}" cy="69" r="1.8" fill="{RED}"/>')
-    b += row("#15161f", 16, 52, 14, 30, .07)
-
-    # birds: simple v shapes, flapping gently and drifting left to right on a long loop
-    birds = [(300, 62, 1.25, 70), (328, 74, 1.0, 70), (560, 50, 1.1, 86), (590, 60, .9, 86), (780, 88, .95, 98)]
-    for i, (x, y, s, dur) in enumerate(birds):
-        delay = -dur * (x + 40) / (W + 80)     # start each bird where it is drawn, so motion never jumps on load
-        b += (f'<g transform="translate({x},{y}) scale({s})"><g class="drift" style="animation-duration:{dur}s;animation-delay:{delay:.1f}s;'
-              f'--from:{-x/s - 40:.0f}px;--to:{(W - x)/s + 40:.0f}px">'
-              f'<path class="flap" style="animation-duration:{1.1 + .17*i:.2f}s" d="M-7,0 Q-3.5,-4 0,0.5 Q3.5,-4 7,0" '
-              f'fill="none" stroke="#16161e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
-    css = (".drift{animation:drift linear infinite}"
-           "@keyframes drift{from{transform:translate(var(--from),0)}50%{transform:translate(calc((var(--from) + var(--to))/2),-6px)}to{transform:translate(var(--to),0)}}"
-           ".flap{transform-box:fill-box;transform-origin:center;animation:flap ease-in-out infinite alternate}"
-           "@keyframes flap{to{transform:scaleY(.35)}}"
-           ".tw{animation:tw 5s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}"
-           ".beacon{animation:tw 3s ease-in-out infinite}")
-    return svg(W, H, defs + f'<g clip-path="url(#frame)">{b}</g>', "dusk over a tokyo skyline, with birds drifting across", css)
-
+    # a shooting star now and then
+    b += f'<line class="shoot" x1="0" y1="0" x2="60" y2="0" stroke="{STAR}" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".8"/>'
+    # three small starships (original simple shapes): body, cockpit, fin, engine glow; drifting slowly across
+    ships = [(120, 58, 1.0, 46), (360, 168, .75, 62), (780, 44, .6, 74)]
+    hull = "#c0caf5" if not light else "#565f89"
+    for k, (x, y, s, dur) in enumerate(ships):
+        delay = -dur * (x + 60) / (W + 120)
+        b += (f'<g transform="translate({x},{y}) scale({s})"><g class="fly" style="animation-duration:{dur}s;animation-delay:{delay:.1f}s;'
+              f'--from:{-x/s - 60:.0f}px;--to:{(W - x)/s + 60:.0f}px">'
+              f'<g class="bob" style="animation-delay:{k*.7:.1f}s">'
+              f'<path class="burn" d="M-14,-2.5 L-34,0 L-14,2.5 Z" fill="url(#flame)"/>'
+              f'<path d="M-14,-5 L8,-5 Q18,-4 22,0 Q18,4 8,5 L-14,5 Z" fill="{hull}"/>'
+              f'<path d="M-10,-5 L-16,-12 L-4,-5 Z M-10,5 L-16,12 L-4,5 Z" fill="{hull}" fill-opacity=".8"/>'
+              f'<circle cx="9" cy="0" r="2.6" fill="#7dcfff"/></g></g></g>')
+    css = (".tw{animation:tw 4.5s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}"
+           ".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite}"
+           "@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}"
+           ".fly{animation:fly linear infinite}"
+           "@keyframes fly{from{transform:translate(var(--from),0)}to{transform:translate(var(--to),0)}}"
+           ".bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}"
+           ".burn{transform-box:fill-box;transform-origin:right center;animation:burn .35s ease-in-out infinite alternate}"
+           "@keyframes burn{to{transform:scaleX(.6);opacity:.6}}"
+           ".shoot{opacity:0;animation:shoot 9s 2s ease-out infinite}"
+           "@keyframes shoot{0%{opacity:0;transform:translate(80px,30px) rotate(18deg)}2%{opacity:1}"
+           "9%{opacity:0;transform:translate(420px,150px) rotate(18deg)}100%{opacity:0;transform:translate(420px,150px) rotate(18deg)}}")
+    return svg(W, H, defs + b, "outer space: stars, a soft nebula, ie as a bright blue star, small starships drifting by", css)
 
 def stats(c):
     W, H = 444, 190
@@ -397,7 +382,7 @@ def main():
     c = safe(contributions) if TOKEN else None
     L = safe(languages)
     k = safe(kaze)
-    files = {"typing.svg": typing(), "typing-light.svg": typing(GOLD_DAY), "banner.svg": banner(), 
+    files = {"typing.svg": typing(), "typing-light.svg": typing(GOLD_DAY), "banner.svg": banner(), "banner-light.svg": banner(True), 
              "stats.svg": stats(c), "streak.svg": streaks(c), "langs.svg": langs(L), "activity.svg": activity(c),
              "kaze.svg": kaze_card(k)}
     for name, s in files.items():

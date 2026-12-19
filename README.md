@@ -1,4 +1,7 @@
-<img src="assets/banner.svg" width="100%" alt="dusk over a tokyo skyline, with birds drifting across">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=3">
+  <img src="assets/banner.svg?v=3" width="100%" alt="outer space: stars, a soft nebula, ie as a bright blue star, small starships drifting by">
+</picture>
 
 # motivated & aspiring big data engineer (with ML focus)
 
