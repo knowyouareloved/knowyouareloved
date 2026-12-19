@@ -29,8 +29,7 @@ before uni i spent three years working part-time in tokyo, managing a ramen shop
 ## dashboard
 
 <p>
-  <img src="assets/stats.svg" width="50%" alt="github stats"><img src="assets/streak.svg" width="50%" alt="contribution streak">
-  <img src="assets/langs.svg" width="50%" alt="top languages"><img src="assets/activity.svg" width="50%" alt="contributions per day, last 60 days">
+  <img src="assets/streak.svg" width="50%" alt="contribution streak"><img src="assets/langs.svg" width="50%" alt="top languages">
   <a href="https://github.com/knowyouareloved/kaze"><img src="assets/kaze.svg" width="100%" alt="kaze live: daily build progress, tests, and solar curtailment across Japan this fiscal year"></a>
 </p>
 

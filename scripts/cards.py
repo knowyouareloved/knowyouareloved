@@ -3,10 +3,8 @@
 Writes animated SVGs into assets/ (stdlib only, no third-party services):
   banner.svg       dusk over a tokyo skyline with birds drifting across (fixed seed: identical every day)
   typing.svg       "know you are loved." typed in once (typing-light.svg: same, for github's light theme)
-  stats.svg        contributions / commits / PRs / repos
   streak.svg       active days, current and longest contribution streak
   langs.svg        top languages across public repos (by bytes)
-  activity.svg     contributions per day, last 60 days
   kaze.svg         live kaze card: day N/60, CI on main, Japan curtailment this fiscal year
 
 Every number comes from the GitHub API or kaze's own committed data. If a source
@@ -318,22 +316,6 @@ def banner(light=False):
            "8%{opacity:0;transform:translate(820px,140px) rotate(24deg)}100%{opacity:0;transform:translate(820px,140px) rotate(24deg)}}")
     return svg(W, H, d + b, "deep space: the milky way, ie as a blue star, saturn, an ocean world with its moon, a red planet, and a starship", css)
 
-def stats(c):
-    W, H = 444, 190
-    rows = [("contributions, last 12 months", fmt(c and c["total"]), GOLD),
-            ("commits, last 12 months", fmt(c and c["commits"]), CYAN),
-            ("pull requests merged", fmt(c and c["prs"]), PURPLE),
-            ("public repos", fmt(c and c["repos"]), GREEN)]
-    inner = ""
-    for i, (lab, val, col) in enumerate(rows):
-        y = 72 + i * 30
-        inner += (f'<g class="fade" style="animation-delay:{.15*i:.2f}s">'
-                  f'<circle cx="26" cy="{y-5}" r="4" fill="{col}"/>'
-                  f'<text x="40" y="{y}" fill="{FG}" font-size="15">{E(lab)}</text>'
-                  f'<text x="{W-20}" y="{y}" text-anchor="end" fill="{FG}" font-size="16" font-weight="600">{E(val)}</text></g>')
-    return svg(W, H, card(W, H, "github stats", inner, "統計"), "github stats", side="L")
-
-
 def streaks(c):
     W, H = 444, 190
     cur = longest = active = 0
@@ -398,31 +380,6 @@ def langs(L):
     return svg(W, H, card(W, H, "top languages", inner, "言語"), "top languages", css, side="L")
 
 
-def activity(c):
-    W, H = 444, 190
-    inner = ""
-    if c:
-        days = [(d, n) for d, n in c["days"] if d <= TODAY.isoformat()][-60:]
-        mx = max([n for _, n in days] + [1])
-        x0, x1, y0, y1 = 20, W - 20, 150, 56
-        pts = [(x0 + (x1 - x0) * i / max(1, len(days) - 1), y0 - (y0 - y1) * n / mx) for i, (_, n) in enumerate(days)]
-        line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-        area = f"M{x0},{y0} L" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + f" L{x1},{y0} Z"
-        L = sum(((pts[i][0]-pts[i-1][0])**2 + (pts[i][1]-pts[i-1][1])**2) ** .5 for i in range(1, len(pts)))
-        inner += (f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" stroke="{LINE}"/>'
-                  f'<path class="fade" style="animation-delay:.9s" d="{area}" fill="{BLUE}" fill-opacity=".12"/>'
-                  f'<polyline class="draw" points="{line}" fill="none" stroke="{BLUE}" stroke-width="2" stroke-linejoin="round" '
-                  f'stroke-dasharray="{L:.0f}" stroke-dashoffset="0"/>'
-                  f'<text x="{x0}" y="{y0+22}" fill="{MUTED}" font-size="12">{E(days[0][0][5:])}</text>'
-                  f'<text x="{W/2}" y="{y0+22}" text-anchor="middle" fill="{MUTED}" font-size="12">peak {mx}/day</text>'
-                  f'<text x="{x1}" y="{y0+22}" text-anchor="end" fill="{MUTED}" font-size="12">{E(days[-1][0][5:])}</text>')
-        css = f".draw{{animation:draw 1.6s ease backwards}}@keyframes draw{{from{{stroke-dashoffset:{L:.0f}}}}}"
-    else:
-        inner += f'<text x="20" y="100" fill="{MUTED}" font-size="14">—</text>'
-        css = ""
-    return svg(W, H, card(W, H, "activity · last 60 days", inner, "活動"), "contributions per day, last 60 days", css, side="R")
-
-
 def kaze_card(k):
     W, H = 900, 170
     ci_txt, ci_col = {"success": ("tests passing", GREEN), "failure": ("tests failing", RED)}.get((k or {}).get("ci"), ("tests —", MUTED))
@@ -456,13 +413,13 @@ def main():
     L = safe(languages)
     k = safe(kaze)
     files = {"typing.svg": typing(), "typing-light.svg": typing(GOLD_DAY), "banner.svg": banner(), "banner-light.svg": banner(True), 
-             "stats.svg": stats(c), "streak.svg": streaks(c), "langs.svg": langs(L), "activity.svg": activity(c),
+             "streak.svg": streaks(c), "langs.svg": langs(L), 
              "kaze.svg": kaze_card(k)}
     for name, s in files.items():
         p = os.path.join(OUT, name)
         old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
         # keep yesterday's card rather than replacing real numbers with "—" when a source fails
-        if old and "—" in s and "—" not in old and name in ("stats.svg", "streak.svg", "langs.svg", "activity.svg", "kaze.svg"):
+        if old and "—" in s and "—" not in old and name in ("streak.svg", "langs.svg", "kaze.svg"):
             print("kept previous", name)
             continue
         with open(p, "w", encoding="utf-8") as f:
