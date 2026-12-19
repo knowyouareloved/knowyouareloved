@@ -202,7 +202,7 @@ def banner():
         x, y, r = rnd.uniform(10, W - 10), rnd.uniform(8, 62), rnd.choice((.7, .9, 1.1))
         cls = ' class="tw"' if i % 7 == 0 else ""
         b += f'<circle{cls} cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{FG}" fill-opacity="{rnd.uniform(.25, .6):.2f}" style="animation-delay:{i*.37:.1f}s"/>'
-    # sun low on the horizon, with a soft glow
+    # glow low on the horizon
     def ridge_y(x, base, amps, phase):
         return base - sum(a * math.sin(2 * math.pi * x / p + ph) for a, p, ph in zip(amps, (520, 230, 97), phase))
 
@@ -212,8 +212,10 @@ def banner():
     far = (128, (16, 9, 3), (0.6, 2.1, 0.3))
     sx = 655
     sy = ridge_y(sx, *far) - 6
+    # in place of the sun: "ie" in plain lowercase lettering (not a logo), sitting on the ridge
     b += (f'<ellipse cx="{sx}" cy="{sy + 8:.0f}" rx="190" ry="78" fill="url(#glow)"/>'
-          f'<circle cx="{sx}" cy="{sy:.0f}" r="24" fill="{GOLD}"/>')
+          f'<text x="{sx}" y="{sy + 3:.0f}" text-anchor="middle" fill="{BLUE}" font-size="54" font-weight="600" '
+          f'font-family="\'Avenir Next\', \'Helvetica Neue\', Helvetica, Arial, sans-serif" letter-spacing="-1">ie</text>')
     b += ridge(*far, "#3d3b66", "1")
     b += ridge(146, (10, 6, 2), (2.4, 0.9, 1.7), "#2c2b4a", "1")
     b += f'<rect x="0" y="110" width="{W}" height="60" fill="url(#haze)"/>'
