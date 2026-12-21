@@ -44,8 +44,8 @@ a data pipeline over 24 japanese listed companies' annual reports, built straigh
 **[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://hiroyukisen.com/spendscape/?demo)  
 a small columnar data engine in a browser tab, with a personal-finance dashboard on top. drop in every bank export you have: overlapping files are de-duplicated, broken rows are set aside with a reason, and the import always balances (rows read = loaded + duplicates + quarantined). every total can show the rows behind it, down to the file and line. typed-array columns with a dictionary, one web worker, and the original row-by-row code kept as the reference the engine has to match to the cent. vanilla js, zero dependencies, no backend: your data never leaves the tab.
 
-**[chatty analyzer](https://github.com/knowyouareloved/chatty-analyzer)**  
-turns a whatsapp chat export into an honest, data-backed relationship report. local-first parsing and stats in python, an excerpt selector that picks what a human analyst would read, an llm narrator that can only make claims backed by a computed stat or a real quote, and a self-contained html report with hand-made svg charts. bilingual in english and spanish, packaged as a claude skill.
+**[rumu](https://github.com/knowyouareloved/rumu)** · section 1 of 5 live · [open the app](https://hiroyukisen.com/rumu/)  
+"rizz up, money up": a private texting coach that knows your actual chat, being built in five sections. live so far: an installable web app that imports whatsapp and LINE exports on your device and shows the numbers, safety topics first, in english, spanish and japanese. it works offline, and a browser test checks that no request carries chat content. the typescript core has to match the original python tool byte for byte; the app is react with hand-drawn svg charts, no ui or chart libraries. next: the full report, with an ai narrator checked against the numbers.
 
 ## best
 
