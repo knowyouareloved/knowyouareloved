@@ -36,16 +36,16 @@ before uni i spent three years working part-time in tokyo, managing a ramen shop
 ## lately
 
 **[kaze 風](https://github.com/knowyouareloved/kaze)** · building now  
-on sunny days japan switches solar farms off because the grid can't take the power (出力制御). a 60-day build in public toward a live nightly forecast of tomorrow's solar power and the chance it gets switched off: the grid operators' half-hourly data, archived weather forecasts and a pvlib physics model, lightgbm with probability ranges and calibrated probabilities, honest rolling backtests, and a github actions pipeline that scores itself every day. one shippable step a day, tests and ci from day one.
+on sunny days japan switches solar farms off because the grid can't take the power (出力制御). a 60-day build in public toward a live nightly forecast of tomorrow's solar power and the chance it gets switched off. built so far: the half-hourly files of nine grid operators, parsed into one tidy table and kept in a partitioned parquet store that duckdb queries and data contracts check, plus weather data, the holiday calendar and certified solar and wind capacity by area. next: a pvlib physics model, lightgbm with calibrated probabilities, honest rolling backtests, and a github actions pipeline that scores itself in public every day.
 
-**[tokyo comps](https://github.com/knowyouareloved/tokyo-comps)** · [live](https://hiroyukisen.com/tokyo-comps/)  
-a data pipeline over 24 japanese listed companies' annual reports, built straight from edinet, the fsa's filing system. python pulls each company's annual report (有価証券報告書) every month on github actions, maps japanese gaap, ifrs and us gaap line items to one set of definitions, and records the exact xbrl element behind every number. every month it rebuilds one clean, traceable dataset; a small bilingual site (english / japanese) reads it so you can compare companies side by side.
+**[scott summers](https://github.com/knowyouareloved/scott-summers)** · new  
+your spending, the companies behind it, and honest forecasts of both. one repo that joins [spendscape](https://hiroyukisen.com/spendscape/?demo) and [tokyo comps](https://hiroyukisen.com/tokyo-comps/) with a forecasting lab in between. the pipeline reads 1,612 annual and 3,459 quarterly and half-year reports of 136 japanese listed companies straight from edinet, with every stored figure traced back to its filing. two pre-registered studies asked whether anything could forecast those companies better than simple rules ("same as last year", or arithmetic on the reports filed so far). neither could show it, so the pages use the simple rules and print beside every range how often such ranges held before. a negative result, reported as one. spendscape is the household end: a columnar data engine in a browser tab that reads your bank exports, de-duplicates them, balances every import to the row, and matches the shops you pay to the listed companies behind them. your data never leaves the tab.
 
-**[spendscape](https://github.com/knowyouareloved/spendscape)** · [live demo](https://hiroyukisen.com/spendscape/?demo)  
-a small columnar data engine in a browser tab, with a personal-finance dashboard on top. drop in every bank export you have: overlapping files are de-duplicated, broken rows are set aside with a reason, and the import always balances (rows read = loaded + duplicates + quarantined). every total can show the rows behind it, down to the file and line. typed-array columns with a dictionary, one web worker, and the original row-by-row code kept as the reference the engine has to match to the cent. vanilla js, zero dependencies, no backend: your data never leaves the tab.
+**[rumu](https://github.com/knowyouareloved/rumu)** · [open the app](https://hiroyukisen.com/rumu/)  
+"rizz up, money up": a private texting coach that knows your actual chat. it reads whatsapp, LINE, instagram and telegram exports on your device and shows who writes, who starts, the silences and the words, every chart with a sentence and a table. paste a message and it drafts three replies in your voice, each with the reason behind it; if they said no or asked for space, it writes nothing and says why. a language model only sees what you've read and agreed to send, and the device checks every number and quote it writes against the chat. installable, works offline, english / spanish / japanese. it started as my python cli and is now a typescript and react web app.
 
-**[rumu](https://github.com/knowyouareloved/rumu)** · section 1 of 5 live · [open the app](https://hiroyukisen.com/rumu/)  
-"rizz up, money up": a private texting coach that knows your actual chat, being built in five sections. live so far: an installable web app that imports whatsapp and LINE exports on your device and shows the numbers, safety topics first, in english, spanish and japanese. it works offline, and a browser test checks that no request carries chat content. the typescript core has to match the original python tool byte for byte; the app is react with hand-drawn svg charts, no ui or chart libraries. next: the full report, with an ai narrator checked against the numbers.
+**[fuji clear sky](https://github.com/knowyouareloved/fuji-clear-sky)** · weekend experiment  
+can i predict tomorrow's clear-sky days at lake kawaguchiko from today's weather? ten years of open-meteo reanalysis, a time-based split (train 2016–23, test 2024–25) and every run tracked in mlflow. about 43% of january days are clear, only about 4% in june and september. plain logistic regression lost to "tomorrow = today" (f1 0.262 vs 0.358), class weights fixed it (0.459), and a random forest added nothing, so the simple model stays. a github action posts tomorrow's score every evening.
 
 ## best
 
@@ -88,9 +88,12 @@ running the club's treasury.
 
 ## stack
 
-[![skills](https://skillicons.dev/icons?i=py,r,js,html,css,mongodb,redis,docker,linux,git,githubactions,ps,ai&theme=dark)](https://github.com/knowyouareloved)
+[![skills](https://skillicons.dev/icons?i=py,r,js,ts,react,html,css,mongodb,redis,docker,linux,git,githubactions,ps,ai&theme=dark)](https://github.com/knowyouareloved)
 
-also: `SQL` `DuckDB` `Neo4j` `Excel` `Lightroom`
+also: `SQL` `DuckDB` `Parquet` `MLflow` `Neo4j` `Excel` `Lightroom`
+
+**working towards**  
+mongodb associate data modeler (in progress), github foundations, datacamp data engineer associate
 
 **languages**  
 english and japanese (fluent), mandarin and shanghainese (basic), spanish (learning)
