@@ -1,18 +1,19 @@
 """Profile cards for github.com/knowyouareloved, rebuilt every day by .github/workflows/cards.yml.
 
-Writes animated SVGs into assets/ (stdlib only, no third-party services):
-  banner.svg       dusk over a tokyo skyline with birds drifting across (fixed seed: identical every day)
-  typing.svg       "know you are loved." typed in once (typing-light.svg: same, for github's light theme)
-  streak.svg       active days, current and longest contribution streak
-  langs.svg        top languages across public repos (by bytes)
-  kaze.svg         live kaze card: day N/60, CI on main, Japan curtailment this fiscal year
+Writes SVGs into assets/ in the look of hiroyukisen.com (the data hall): near-black or pale grey panels,
+hairlines, IBM Plex, one amber. Stdlib only, no third-party services.
+  kaze*.svg        live kaze card: day N/60, CI on main, Japan curtailment this fiscal year
+  activity*.svg    top languages across public repos (by bytes), active days and streaks
+Each card comes four ways: dark and light (-light), wide and phone (-s).
+
+banner.svg and banner-light.svg are not made here: they are the home page's own hall, recorded once.
 
 Every number comes from the GitHub API or kaze's own committed data. If a source
 fails, the card shows "—" instead of inventing a value.
 """
+import base64
 import datetime as dt
 import html
-import math
 import json
 import os
 import re
@@ -26,14 +27,13 @@ KAZE_DIR = os.environ.get("KAZE_DIR", "")          # local checkout for testing;
 JST = dt.timezone(dt.timedelta(hours=9))
 TODAY = dt.datetime.now(JST).date()
 
-# Tokyo Night palette, with the website's gold as the accent
-BG, BG2, LINE = "#1a1b26", "#24283b", "#2f3549"
-FG, MUTED, DIM = "#c0caf5", "#7f88b3", "#565f89"
-BLUE, PURPLE, CYAN, GOLD, RED, GREEN = "#7aa2f7", "#bb9af7", "#7dcfff", "#e0af68", "#f7768e", "#9ece6a"
-GOLD_DAY = "#8f5e15"   # tokyo night day's gold, for text on github's light theme
-GAP = 12               # space between the two columns of the dashboard, in card units
-FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
-MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+# The website's two palettes (assets/dc.css there): lights off, lights on
+THEMES = {
+    "": dict(bg="#0a0c0f", line="#1f242c", line2="#323a45", ink="#e8ebef", ink2="#98a1ad", ink3="#69727e", led="#ffb43a"),
+    "-light": dict(bg="#eef0f2", line="#d5dade", line2="#aeb6be", ink="#14181d", ink2="#4d5762", ink3="#6b747d", led="#a35300"),
+}
+SIZES = {"": 838, "-s": 380}      # card widths: the README column on a laptop, and on a phone
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 E = html.escape
 
 
@@ -121,33 +121,30 @@ def kaze():
 
 
 # ------------------------------------------------------------------ drawing helpers
-def svg(w, h, body, title, extra_css="", side=""):
-    # side="L"/"R": a half-width dashboard card. The card keeps its own size and the svg gets GAP extra units
-    # on its inner side, so two cards at width="50%" sit exactly GAP apart and line up with the full-width
-    # cards below (900 = 2 x (444 + 6)). The base state is always fully visible; css only adds motion.
-    if side:
-        x = GAP // 2 if side == "R" else 0
-        body = f'<g transform="translate({x},0)">{body}</g>' if x else body
-        w += GAP // 2
-        h += GAP // 2
+def face(family, weight, name):
+    # an svg shown as an image can't load fonts, so the letters travel inside it
+    with open(os.path.join(FONTS, name), "rb") as f:
+        b = base64.b64encode(f.read()).decode()
+    return f"@font-face{{font-family:{family};font-weight:{weight};src:url(data:font/woff2;base64,{b}) format('woff2')}}"
+
+
+def svg(w, h, t, body, title):
+    fonts = face("P", 400, "plex-sans-regular.woff2") + face("P", 500, "plex-sans-medium.woff2") + face("M", 400, "plex-mono-regular.woff2")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{E(title)}">
 <title>{E(title)}</title>
-<style>
-text{{font-family:{FONT}}} .mono{{font-family:{MONO}}}
-.fade{{animation:fade .6s ease backwards}}
-@keyframes fade{{from{{opacity:0}}}}
-{extra_css}
-@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}}}
-</style>
+<style>{fonts}
+text{{font:400 15px P,'Helvetica Neue',Arial,'Hiragino Sans','Noto Sans JP',sans-serif;fill:{t["ink2"]}}}
+.m{{font:400 13px M,ui-monospace,Menlo,monospace}} .i{{fill:{t["ink"]}}} .n{{font-weight:500;fill:{t["ink"]}}} .q{{fill:{t["ink3"]}}} .a{{fill:{t["led"]}}}
+.b{{animation:b 2.4s steps(1) infinite}} @keyframes b{{50%{{opacity:.25}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="2.5" fill="{t["bg"]}" stroke="{t["line"]}"/>
 {body}
 </svg>
 """
 
 
-def card(w, h, title, inner, title_jp=""):
-    jp = f'<text x="{w-20}" y="32" text-anchor="end" fill="{DIM}" font-size="13">{E(title_jp)}</text>' if title_jp else ""
-    return (f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="10" fill="{BG}" stroke="{LINE}"/>'
-            f'<text x="20" y="32" fill="{BLUE}" font-size="16" font-weight="600">{E(title)}</text>{jp}' + inner)
+def text(x, y, s, cls="", end=False):
+    return f'<text x="{x}" y="{y}"{f' class="{cls}"' if cls else ""}{' text-anchor="end"' if end else ""}>{E(s)}</text>'
 
 
 def clip(t, n):
@@ -161,270 +158,103 @@ def fmt(v, nd=0):
 
 
 # ------------------------------------------------------------------ cards
-def typing(color=GOLD):
-    # one line, typed in once (with a caret that follows it), then it simply stays. No rotation.
-    line = "know you are loved. know it, own it."
-    W, H, n = 620, 44, len(line)
-    tl = round(n * 10.8, 1)             # fixed text length so the caret lands exactly at the end
-    css = (f"#clip{{transform-origin:2px 0;animation:type 2.2s .4s steps({n}) backwards}}"
-           f"@keyframes type{{from{{transform:scaleX(0)}}}}"
-           f".caret{{opacity:0;animation:move 2.2s .4s steps({n}) backwards,blink 1.1s 2.6s step-end 4}}"
-           f"@keyframes move{{from{{transform:translateX(-{tl}px);opacity:1}}to{{opacity:1}}}}"
-           f"@keyframes blink{{0%{{opacity:1}}50%{{opacity:0}}}}")
-    body = (f'<clipPath id="k"><rect id="clip" x="2" y="0" width="{tl + 4}" height="{H}"/></clipPath>'
-            f'<text x="2" y="28" fill="{color}" font-size="18" class="mono" textLength="{tl}" lengthAdjust="spacing" '
-            f'clip-path="url(#k)">{E(line)}</text>'
-            f'<rect class="caret" x="{2 + tl + 3}" y="13" width="9" height="19" fill="{color}"/>')
-    return svg(W, H, body, line, css)
+def kaze_card(k, W, t):
+    phone, pad = W < 600, 18 if W < 600 else 24
+    k = k or {}
+    day, right = k.get("day"), W - pad
+    tests = {"success": "tests passing", "failure": "tests failing"}.get(k.get("ci"), "tests —")
+    b = text(pad, 34, "C1", "m q") + text(pad + 30, 34, "kaze 風", "n") + text(right, 34, f"day {fmt(day)} of 60", "m i", True)
+    # sixty drive bays, one per day of the build; the latest one is lit
+    per = 30 if phone else 60
+    step = (W - 2 * pad + 3) / per
+    for i in range(60):
+        x, y = pad + (i % per) * step, 52 + (i // per) * 24
+        done, last = day is not None and i + 1 < day, i + 1 == day
+        fill = t["led"] if last else t["ink3"] if done else "none"
+        blink = ' class="b"' if last else ""
+        b += (f'<rect{blink} x="{x + .5:.1f}" y="{y + .5}" width="{step - 4:.1f}" height="19" rx="1" '
+              f'fill="{fill}" stroke="{t["line2"] if fill == "none" else fill}"/>')
+    y = 104 + (24 if phone else 0)
+    rate = f" ({100 * k['rate']:.1f}%)" if k.get("rate") is not None else ""
+    lines = []
+    if k.get("title"):
+        lines.append((clip(k["title"], 46 if phone else 88), "i"))
+    amount = f"{fmt(k.get('curtailed_gwh'), 1)} GWh"
+    if phone:
+        lines += [(f"{amount} of solar switched off{rate}", ""), (f"{fmt(k.get('areas'))} grid areas, since april {k.get('fy', '—')}", "")]
+    else:
+        lines += [(f"{amount} of solar switched off across {fmt(k.get('areas'))} grid areas since april {k.get('fy', '—')}{rate}", "")]
+    for i, (s, cls) in enumerate(lines):
+        b += text(pad, y + i * 24, s, cls)
+    y += len(lines) * 24 + 8
+    b += text(pad, y, tests, "m a" if k.get("ci") == "failure" else "m q") + text(right, y, f"data to {k.get('last') or '—'}", "m q", True)
+    return svg(W, y + 20, t, b, f"kaze, day {fmt(day)} of 60: {amount} of solar power switched off in Japan since april {k.get('fy', '—')}")
 
-
-def banner(light=False):
-    # A deep-space scene on a transparent background (it melts into GitHub's page):
-    # the Milky Way as a diagonal band of dust and stars, "ie" as the blue star that lights everything,
-    # Saturn with tilted rings, a blue ocean world with a thin atmosphere, a small red planet, a moon,
-    # and one original starship (long spine, spinning habitat ring, solar wings) drifting slowly across.
-    # Everything lit from the "ie" star. Fixed seed, identical every day. light=True: variant for the light theme.
-    import random
-    rnd = random.Random(23)
-    W, H = 900, 250
-    IE = "#1f5fff" if not light else "#1747c9"
-    STAR = "#e6ecff" if not light else "#3b4261"
-    sx, sy = 655, 112                              # the "ie" star: the light source
-    def lit(cx, cy):                               # gradient focus toward the star
-        dx, dy = sx - cx, sy - cy
-        n = (dx * dx + dy * dy) ** .5 or 1
-        return .5 + .32 * dx / n, .5 + .32 * dy / n
-    d = '<defs>'
-    d += ('<radialGradient id="halo" cx=".5" cy=".5" r=".5">'
-          f'<stop offset="0" stop-color="#ffffff" stop-opacity="{.55 if not light else .35}"/>'
-          f'<stop offset=".12" stop-color="{IE}" stop-opacity=".55"/><stop offset=".45" stop-color="{IE}" stop-opacity=".14"/>'
-          f'<stop offset="1" stop-color="{IE}" stop-opacity="0"/></radialGradient>')
-    op = 1 if not light else .65
-    d += ('<linearGradient id="mw" x1="0" y1="0" x2="1" y2="0">'
-          '<stop offset="0" stop-color="#bb9af7" stop-opacity="0"/>'
-          f'<stop offset=".3" stop-color="#bb9af7" stop-opacity="{.10*op}"/>'
-          f'<stop offset=".55" stop-color="#e0c3a0" stop-opacity="{.13*op}"/>'
-          f'<stop offset=".8" stop-color="#7aa2f7" stop-opacity="{.10*op}"/>'
-          '<stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/></linearGradient>'
-          '<filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>'
-          '<filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>')
-    def planet(pid, cx, cy, c0, c1, c2):
-        fx, fy = lit(cx, cy)
-        return (f'<radialGradient id="{pid}" cx="{fx:.2f}" cy="{fy:.2f}" r=".75" fx="{fx:.2f}" fy="{fy:.2f}">'
-                f'<stop offset="0" stop-color="{c0}"/><stop offset=".55" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></radialGradient>')
-    # Saturn, ocean world, red planet, moon
-    SAT = (205, 128, 34); OCE = (430, 186, 21); RED_ = (858, 70, 9); MOON = (465, 166, 5)
-    d += planet("gSat", SAT[0], SAT[1], "#f3dcae", "#c89f6a", "#3a2a1e")
-    d += planet("gOce", OCE[0], OCE[1], "#9be7ff", "#2f74c9", "#0b1a3a")
-    d += planet("gRed", RED_[0], RED_[1], "#ffb38a", "#c4563a", "#3a120c")
-    d += planet("gMoon", MOON[0], MOON[1], "#f2f4ff", "#9aa3c7", "#2a2f4a")
-    d += ('<linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">'
-          '<stop offset="0" stop-color="#e8d2a6" stop-opacity=".15"/><stop offset=".25" stop-color="#e8d2a6" stop-opacity=".85"/>'
-          '<stop offset=".5" stop-color="#b99568" stop-opacity=".5"/><stop offset=".75" stop-color="#f1dfba" stop-opacity=".9"/>'
-          '<stop offset="1" stop-color="#e8d2a6" stop-opacity=".2"/></linearGradient>'
-          '<linearGradient id="flame" x1="1" y1="0" x2="0" y2="0">'
-          '<stop offset="0" stop-color="#bfe8ff"/><stop offset=".25" stop-color="#7dcfff" stop-opacity=".8"/>'
-          '<stop offset="1" stop-color="#7dcfff" stop-opacity="0"/></linearGradient>'
-          '<linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">'
-          + ('<stop offset="0" stop-color="#e3e8ff"/><stop offset="1" stop-color="#6b739c"/>' if not light else
-             '<stop offset="0" stop-color="#8a93b8"/><stop offset="1" stop-color="#3b4261"/>') +
-          '</linearGradient>'
-          f'<clipPath id="satBack"><rect x="{SAT[0]-90}" y="{SAT[1]-60}" width="180" height="60"/></clipPath>'
-          f'<clipPath id="satFront"><rect x="{SAT[0]-90}" y="{SAT[1]}" width="180" height="60"/></clipPath>')
-    d += '</defs>'
-    b = ""
-    # Milky Way: a soft dusty band, then a dense river of tiny stars along it
-    b += (f'<g transform="rotate(-14 450 125)"><ellipse cx="450" cy="125" rx="470" ry="46" fill="url(#mw)" filter="url(#soft)"/>'
-          f'<ellipse cx="470" cy="128" rx="300" ry="16" fill="#0d1117" fill-opacity="{.35 if not light else 0}" filter="url(#soft)"/></g>')
-    import math as _m
-    ang = _m.radians(-14)
-    for i in range(520):
-        t = rnd.uniform(-460, 460)
-        off = rnd.gauss(0, 20 if i % 3 else 40)
-        x = 450 + t * _m.cos(ang) - off * _m.sin(ang)
-        y = 125 + t * _m.sin(ang) + off * _m.cos(ang)
-        if not (2 < x < W - 2 and 2 < y < H - 2):
-            continue
-        fade = max(0, 1 - abs(t) / 470) * max(0, 1 - abs(off) / 90)
-        b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice((.35,.45,.55,.7))}" fill="{STAR}" fill-opacity="{.15 + .55*fade:.2f}"/>'
-    # scattered field stars, a few twinkling, fading toward top/bottom edges
-    for i in range(140):
-        x, y = rnd.uniform(4, W - 4), rnd.uniform(4, H - 4)
-        edge = min(y, H - y) / (H / 2)
-        r = 1.5 if i % 29 == 0 else rnd.choice((.5, .7, .9, 1.1))
-        cls = ' class="tw"' if i % 8 == 0 else ""
-        col = STAR if i % 17 else ("#7dcfff" if i % 2 else "#e0af68")
-        b += (f'<circle{cls} cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{col}" fill-opacity="{rnd.uniform(.25,.85)*(.4+.6*edge):.2f}" '
-              f'style="animation-delay:{(i*.61) % 6:.1f}s"/>')
-    # the ie star: wide halo, slow pulse, plain lowercase lettering
-    b += (f'<ellipse class="pulse" cx="{sx}" cy="{sy}" rx="170" ry="120" fill="url(#halo)"/>'
-          f'<g filter="url(#soft2)" opacity=".7"><text x="{sx}" y="{sy+19}" text-anchor="middle" fill="{IE}" font-size="56" font-weight="700" '
-          f'font-family="\'Avenir Next\', \'Helvetica Neue\', Helvetica, Arial, sans-serif" letter-spacing="-1">ie</text></g>'
-          f'<text x="{sx}" y="{sy+19}" text-anchor="middle" fill="{IE}" font-size="56" font-weight="700" '
-          f'font-family="\'Avenir Next\', \'Helvetica Neue\', Helvetica, Arial, sans-serif" letter-spacing="-1">ie</text>')
-    # Saturn: back half of the rings, the planet with faint bands, then the front half of the rings
-    cx, cy, r = SAT
-    rings = (f'<ellipse cx="{cx}" cy="{cy}" rx="{r*2.35:.0f}" ry="{r*.62:.0f}" fill="none" stroke="url(#ring)" stroke-width="7"/>'
-             f'<ellipse cx="{cx}" cy="{cy}" rx="{r*1.85:.0f}" ry="{r*.48:.0f}" fill="none" stroke="url(#ring)" stroke-width="4" stroke-opacity=".7"/>')
-    b += f'<g transform="rotate(-16 {cx} {cy})"><g clip-path="url(#satBack)">{rings}</g></g>'
-    b += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#gSat)"/>'
-    for k, (dy, w, o) in enumerate([(-14, 3, .18), (-5, 2, .14), (6, 4, .16), (16, 2, .12)]):
-        half = (r * r - dy * dy) ** .5
-        b += f'<path d="M{cx-half:.1f},{cy+dy} Q{cx},{cy+dy+4} {cx+half:.1f},{cy+dy}" stroke="#7a5a3a" stroke-width="{w}" stroke-opacity="{o}" fill="none" transform="rotate(-16 {cx} {cy})"/>'
-    b += f'<g transform="rotate(-16 {cx} {cy})"><g clip-path="url(#satFront)">{rings}</g></g>'
-    # ocean world with a thin glowing atmosphere on the lit side, and its moon
-    cx, cy, r = OCE
-    fx, fy = lit(cx, cy)
-    b += (f'<circle cx="{cx}" cy="{cy}" r="{r+2.5}" fill="none" stroke="#7dcfff" stroke-opacity=".35" stroke-width="2.5" filter="url(#soft2)"/>'
-          f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#gOce)"/>'
-          f'<path d="M{cx-12},{cy-6} q6,-5 12,-1 q5,3 10,-2" stroke="#e6f7ff" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-          f'<path d="M{cx-8},{cy+8} q7,-3 14,1" stroke="#e6f7ff" stroke-opacity=".25" stroke-width="1.3" fill="none" stroke-linecap="round"/>')
-    b += f'<g class="orbit" style="transform-origin:{cx}px {cy}px"><circle cx="{MOON[0]}" cy="{MOON[1]}" r="{MOON[2]}" fill="url(#gMoon)"/></g>'
-    # small red planet far right
-    b += f'<circle cx="{RED_[0]}" cy="{RED_[1]}" r="{RED_[2]}" fill="url(#gRed)"/>'
-    # one original starship: long spine, command module, spinning habitat ring, solar wings, engine glow
-    hullc = "url(#hull)"
-    ship = (f'<path class="burn" d="M-52,-3 L-110,0 L-52,3 Z" fill="url(#flame)"/>'
-            f'<path class="burn" d="M-52,-7 L-86,-6 L-52,-5 Z M-52,5 L-86,6 L-52,7 Z" fill="url(#flame)" opacity=".7"/>'
-            f'<rect x="-52" y="-8" width="10" height="16" rx="2" fill="{hullc}"/>'                 # engine block
-            f'<rect x="-42" y="-2" width="70" height="4" fill="{hullc}"/>'                         # spine
-            f'<rect x="-30" y="-15" width="26" height="6" fill="#33406a" stroke="{hullc}" stroke-width=".6"/>'   # solar wing up
-            f'<rect x="-30" y="9" width="26" height="6" fill="#33406a" stroke="{hullc}" stroke-width=".6"/>'     # solar wing down
-            f'<line x1="-17" y1="-9" x2="-17" y2="9" stroke="{hullc}" stroke-width="1"/>'
-            f'<g transform="translate(4,0)"><ellipse cx="0" cy="0" rx="4.5" ry="13" fill="none" stroke="{hullc}" stroke-width="2.4"/>'
-            f'<g class="spin"><line x1="0" y1="-13" x2="0" y2="13" stroke="{hullc}" stroke-width=".8" stroke-dasharray="3 4"/></g></g>'
-            f'<path d="M28,-6 L46,-3 Q54,0 46,3 L28,6 Z" fill="{hullc}"/>'                          # command module
-            f'<rect x="38" y="-1.6" width="7" height="3.2" rx="1.2" fill="#7dcfff"/>'
-            f'<circle class="tw" cx="-46" cy="-8" r="1.1" fill="#f7768e" style="animation-duration:1.4s"/>')
-    x0, y0, s_, dur = 300, 52, .78, 70
-    delay = -dur * (x0 + 120) / (W + 240)
-    b += (f'<g transform="translate({x0},{y0}) scale({s_}) rotate(-5)"><g class="fly" style="animation-duration:{dur}s;animation-delay:{delay:.1f}s;'
-          f'--from:{-x0/s_ - 140:.0f}px;--to:{(W - x0)/s_ + 140:.0f}px"><g class="bob">{ship}</g></g></g>')
-    # a shooting star now and then
-    b += f'<line class="shoot" x1="0" y1="0" x2="70" y2="0" stroke="{STAR}" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".85"/>'
-    css = (".tw{animation:tw 4.5s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}"
-           ".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite}"
-           "@keyframes pulse{50%{transform:scale(1.07);opacity:.8}}"
-           ".fly{animation:fly linear infinite}@keyframes fly{from{transform:translate(var(--from),0)}to{transform:translate(var(--to),0)}}"
-           ".bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}"
-           ".burn{transform-box:fill-box;transform-origin:right center;animation:burn .3s ease-in-out infinite alternate}"
-           "@keyframes burn{to{transform:scaleX(.7);opacity:.65}}"
-           ".spin{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}@keyframes spin{to{transform:scaleX(-1)}}"
-           ".orbit{animation:orbit 22s linear infinite}@keyframes orbit{to{transform:rotate(-360deg)}}"
-           ".shoot{opacity:0;animation:shoot 11s 3s ease-out infinite}"
-           "@keyframes shoot{0%{opacity:0;transform:translate(560px,20px) rotate(24deg)}2%{opacity:1}"
-           "8%{opacity:0;transform:translate(820px,140px) rotate(24deg)}100%{opacity:0;transform:translate(820px,140px) rotate(24deg)}}")
-    return svg(W, H, d + b, "deep space: the milky way, ie as a blue star, saturn, an ocean world with its moon, a red planet, and a starship", css)
 
 def streaks(c):
-    W, H = 444, 190
-    cur = longest = active = 0
-    if c:
-        days = [(d, n) for d, n in c["days"] if d <= TODAY.isoformat()]
-        active = sum(1 for _, n in days if n > 0)
-        run = 0
-        for d, n in days:
-            run = run + 1 if n > 0 else 0
-            longest = max(longest, run)
-        # current streak: today may still be empty, so allow it
-        i = len(days) - 1
-        if i >= 0 and days[i][1] == 0:
-            i -= 1
-        while i >= 0 and days[i][1] > 0:
-            cur += 1
-            i -= 1
-    cols = [(fmt(active if c else None), "active days", "last 12 months", CYAN),
-            (fmt(cur if c else None), "current streak", "days in a row", GOLD),
-            (fmt(longest if c else None), "longest streak", "last 12 months", PURPLE)]
-    inner = ""
-    for i, (v, a, b, col) in enumerate(cols):
-        x = W / 2 + (i - 1) * 142
-        ring = ""
-        if i == 1:
-            ring = (f'<circle cx="{x}" cy="98" r="34" fill="none" stroke="{LINE}" stroke-width="5"/>'
-                    f'<circle class="ring" cx="{x}" cy="98" r="34" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round" '
-                    f'stroke-dasharray="214" stroke-dashoffset="0" transform="rotate(-90 {x} 98)"/>')
-        inner += (f'<g class="fade" style="animation-delay:{.2*i:.2f}s">{ring}'
-                  f'<text x="{x}" y="107" text-anchor="middle" fill="{col}" font-size="{28 if i==1 else 26}" font-weight="700">{E(v)}</text>'
-                  f'<text x="{x}" y="153" text-anchor="middle" fill="{FG}" font-size="14">{E(a)}</text>'
-                  f'<text x="{x}" y="171" text-anchor="middle" fill="{MUTED}" font-size="12">{E(b)}</text></g>')
-    css = ".ring{animation:ring 1.4s .4s ease backwards}@keyframes ring{from{stroke-dashoffset:214}}"
-    return svg(W, H, card(W, H, "streak", inner, "連続"), "contribution streak", css, side="R")
+    if not c:
+        return None, None, None
+    days = [(d, n) for d, n in c["days"] if d <= TODAY.isoformat()]
+    run = cur = longest = 0
+    for _, n in days:
+        run = run + 1 if n > 0 else 0
+        longest = max(longest, run)
+    i = len(days) - 1
+    if i >= 0 and days[i][1] == 0:        # today may still be empty: the streak isn't over yet
+        i -= 1
+    while i >= 0 and days[i][1] > 0:
+        cur, i = cur + 1, i - 1
+    return sum(1 for _, n in days if n > 0), cur, longest
 
 
-def langs(L):
-    W, H = 444, 190
-    colors = {"Python": BLUE, "JavaScript": GOLD, "HTML": RED, "CSS": PURPLE, "Jupyter Notebook": "#ff9e64",
-              "R": CYAN, "Shell": GREEN, "TypeScript": "#2ac3de", "TeX": MUTED, "Jinja": "#ff9e64"}
-    inner = ""
-    if L:
-        top = L[:6]
-        s = sum(v for _, v in L)
-        x = 20
-        bar = ""
-        for i, (k, v) in enumerate(top):
-            w = max(2, (W - 40) * v / s)
-            bar += f'<rect x="{x:.1f}" y="52" width="{w:.1f}" height="10" fill="{colors.get(k, DIM)}"/>'
-            x += w
-        inner += (f'<clipPath id="bc"><rect x="20" y="52" width="{W-40}" height="10" rx="5"/></clipPath>'
-                  f'<rect x="20" y="52" width="{W-40}" height="10" rx="5" fill="{LINE}"/>'
-                  f'<g clip-path="url(#bc)"><g class="grow">{bar}</g></g>')
-        for i, (k, v) in enumerate(top):
-            cx, cy = 20 + (i % 2) * 214, 98 + (i // 2) * 30
-            inner += (f'<g class="fade" style="animation-delay:{.4 + .1*i:.2f}s"><circle cx="{cx+6}" cy="{cy-5}" r="5" fill="{colors.get(k, DIM)}"/>'
-                      f'<text x="{cx+18}" y="{cy}" fill="{FG}" font-size="15">{E(k)}</text>'
-                      f'<text x="{cx+190}" y="{cy}" text-anchor="end" fill="{MUTED}" font-size="14">{100*v/s:.1f}%</text></g>')
+def activity_card(c, L, W, t):
+    phone, pad = W < 600, 18 if W < 600 else 24
+    top, total = (L or [])[:4], sum(v for _, v in L or [])
+    b, x, inner = "", pad, W - 2 * pad
+    shades = [t["ink"], t["ink2"], t["ink3"], t["line2"]]
+    b += f'<rect x="{pad}" y="24" width="{inner}" height="8" fill="{t["line"]}"/>'
+    for i, (_, v) in enumerate(top):
+        w = inner * v / total
+        b += f'<rect x="{x:.1f}" y="24" width="{max(1, w - 2):.1f}" height="8" fill="{shades[i]}"/>'
+        x += w
+    cols = 2 if phone else 4
+    for i in range(4):
+        cx, cy = pad + (i % cols) * inner / cols, 58 + (i // cols) * 24
+        name, v = top[i] if i < len(top) else ("—", None)
+        share = f"{100 * v / total:.0f}%" if v is not None else ""
+        b += f'<rect x="{cx:.1f}" y="{cy - 9}" width="8" height="8" fill="{shades[i]}"/>' + text(round(cx + 16, 1), cy, name, "i")
+        b += text(round(cx + inner / cols - (24 if phone else 40), 1), cy, share, "m q", True)
+    y = 82 + (24 if phone else 0)
+    b += f'<path d="M{pad} {y - .5}H{W - pad}" stroke="{t["line"]}"/>'
+    active, cur, longest = streaks(c)
+    facts = [(active, "active days in 12 months"), (cur, "days in a row"), (longest, "longest streak")]
+    if phone:
+        for i, (v, s) in enumerate(facts):
+            b += text(pad, y + 27 + i * 24, s) + text(W - pad, y + 27 + i * 24, fmt(v), "m i", True)
+        h = y + 27 + 2 * 24 + 19
     else:
-        inner += f'<text x="20" y="100" fill="{MUTED}" font-size="14">—</text>'
-    css = ".grow{transform-origin:20px 0;animation:grow 1s ease backwards}@keyframes grow{from{transform:scaleX(0)}}"
-    return svg(W, H, card(W, H, "top languages", inner, "言語"), "top languages", css, side="L")
-
-
-def kaze_card(k):
-    W, H = 900, 170
-    ci_txt, ci_col = {"success": ("tests passing", GREEN), "failure": ("tests failing", RED)}.get((k or {}).get("ci"), ("tests —", MUTED))
-    day = (k or {}).get("day")
-    pct = (day or 0) / 60
-    inner = ""
-    if k:
-        inner += (f'<text x="20" y="62" fill="{FG}" font-size="15"><tspan fill="{GOLD}" font-weight="700">day {day} / 60</tspan>'
-                  f'<tspan fill="{MUTED}"> · {E(k["date"] or "")} · </tspan>{E(clip(k["title"] or "", 64))}</text>'
-                  f'<rect x="20" y="76" width="{W-40}" height="8" rx="4" fill="{LINE}"/>'
-                  f'<rect class="prog" x="20" y="76" width="{(W-40)*pct:.1f}" height="8" rx="4" fill="{GOLD}"/>'
-                  f'<circle class="pulse" cx="{20 + (W-40)*pct:.1f}" cy="80" r="6" fill="{GOLD}" fill-opacity=".5"/>')
-        facts = [(f'FY{k["fy"]} so far: {fmt(k["curtailed_gwh"], 1)} GWh of solar switched off across {k["areas"]} grid areas'
-                  + (f' ({100*k["rate"]:.1f}%)' if k["rate"] is not None else ""), FG),
-                 (f'kyushu: {fmt(k["kyushu_h"], 0)} curtailed hours this fiscal year · data to {k["last"]}', MUTED)]
-        inner += (f'<g class="fade" style="animation-delay:.3s"><circle cx="{W-26}" cy="57" r="4" fill="{ci_col}"/>'
-                  f'<text x="{W-38}" y="62" text-anchor="end" fill="{ci_col}" font-size="14">{E(ci_txt)}</text></g>')
-        for i, (t, col) in enumerate(facts):
-            inner += f'<text class="fade" style="animation-delay:{.5+.2*i:.2f}s" x="20" y="{118 + i*24}" fill="{col}" font-size="15">{E(t)}</text>'
-    else:
-        inner += f'<text x="20" y="80" fill="{MUTED}" font-size="14">kaze data unavailable right now</text>'
-    css = (".prog{transform-origin:20px 0;animation:grow 1.4s ease backwards}@keyframes grow{from{transform:scaleX(0)}}"
-           ".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s 1.4s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.8);opacity:0}}")
-    return svg(W, H, card(W, H, "kaze 風 · live", inner, f"updated {TODAY.isoformat()} JST"),
-               "kaze live: daily build progress and Japan solar curtailment", css)
+        for i, (v, s) in enumerate(facts):
+            b += f'<text x="{pad + i * inner / 3:.1f}" y="{y + 29}"><tspan class="i">{E(fmt(v))}</tspan> {E(s)}</text>'
+        h = y + 48
+    langs = ", ".join(f"{n} {100 * v / total:.0f}%" for n, v in top) or "—"
+    return svg(W, h, t, b, f"languages: {langs}. {fmt(active)} active days in the last 12 months, {fmt(cur)} in a row, longest streak {fmt(longest)}")
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    c = safe(contributions) if TOKEN else None
-    L = safe(languages)
-    k = safe(kaze)
-    files = {"typing.svg": typing(), "typing-light.svg": typing(GOLD_DAY), "banner.svg": banner(), "banner-light.svg": banner(True), 
-             "streak.svg": streaks(c), "langs.svg": langs(L), 
-             "kaze.svg": kaze_card(k)}
-    for name, s in files.items():
-        p = os.path.join(OUT, name)
-        old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
-        # keep yesterday's card rather than replacing real numbers with "—" when a source fails
-        if old and "—" in s and "—" not in old and name in ("streak.svg", "langs.svg", "kaze.svg"):
-            print("kept previous", name)
-            continue
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-    print("cards written:", ", ".join(files))
+    c, L, k = safe(contributions) if TOKEN else None, safe(languages), safe(kaze)
+    for mode, t in THEMES.items():
+        for size, W in SIZES.items():
+            for name, s in {"kaze": kaze_card(k, W, t), "activity": activity_card(c, L, W, t)}.items():
+                p = os.path.join(OUT, f"{name}{mode}{size}.svg")
+                old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
+                # keep yesterday's card rather than replacing real numbers with "—" when a source fails
+                if old and "—" in re.sub(r"<style>.*?</style>", "", s, flags=re.S) and "—" not in re.sub(r"<style>.*?</style>", "", old, flags=re.S):
+                    print("kept previous", os.path.basename(p))
+                    continue
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(s)
+    print("cards written")
 
 
 if __name__ == "__main__":
